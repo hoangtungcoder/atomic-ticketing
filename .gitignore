@@ -1,0 +1,14 @@
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+__pycache__/
+.pytest_cache/
+.venv/
+node_modules/
+work/
+.aws/
+*.tfstate
+*.tfstate.*
+!docs/architecture/.gitkeep
