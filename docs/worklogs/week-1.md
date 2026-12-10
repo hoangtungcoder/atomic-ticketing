@@ -5,7 +5,7 @@
 
 ## SV1 — giờ do SV1 đã ghi nhận trên nhánh riêng
 
-Các dòng dưới đây chép lại từ `origin/week1/sv1-vpc-foundation:docs/worklogs/week-1.md`. Nhóm cần đối chiếu với SV1 trước khi nộp bản chung.
+Các dòng dưới đây dựa trên worklog của SV1 tại commit `41a4234`. Nhóm cần đối chiếu với SV1 trước khi nộp bản chung.
 
 | Ngày | Thành viên | Công việc | Giờ SV1 ghi | Bằng chứng SV1 nêu |
 | --- | --- | --- | ---: | --- |
@@ -29,6 +29,8 @@ SV2 xác nhận đã làm thực tế tổng cộng 8,0 giờ trong tuần 1 và
 | 10/12/2026 (theo ảnh) | Tống Hoàng Tùng, 24110374 | Tạo và kiểm tra bucket S3 trong account Learner Lab chung; ảnh cho thấy tag, SSE-S3 và kết quả script kiểm tra Block Public Access. | 1,5 | [`docs/evidence/week-1/s3.docx`](../evidence/week-1/s3.docx), 3 ảnh chụp |
 
 **Tổng SV2 thực tế theo xác nhận của SV2: 8,0 giờ.** Mốc tối thiểu 8 giờ/tuần đã đạt theo khai báo của SV2; ngày và giờ từng đầu việc được phân bổ theo yêu cầu của SV2, riêng ngày S3 có ảnh đối chiếu.
+
+Tài liệu và bằng chứng của SV2 đã được đưa lên Git tại commit `55fcfac` bằng tài khoản `hoangtungcoder`.
 
 ## Phân công chung và AI hỗ trợ
 

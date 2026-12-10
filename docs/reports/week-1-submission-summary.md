@@ -8,7 +8,7 @@
 
 - [`e9b91ac`](https://github.com/hoangtungcoder/atomic-ticketing/commit/e9b91ac): SV2 khởi tạo cấu trúc repository và worklog tuần 1.
 - [`41a4234`](https://github.com/hoangtungcoder/atomic-ticketing/commit/41a4234): SV1 bổ sung script VPC, tài liệu thiết kế mạng, báo cáo, ảnh đính kèm và worklog trên nhánh `week1/sv1-vpc-foundation`.
-- Tài liệu thiết kế, báo cáo nhóm và bằng chứng S3 của SV2 hiện chưa có commit riêng. Bổ sung SHA/link sau khi SV2 commit và hai nhánh được hợp nhất; các link tương đối dưới đây dẫn đến file trong repo cục bộ và sẽ dùng được trên GitHub sau khi commit.
+- [`55fcfac`](https://github.com/hoangtungcoder/atomic-ticketing/commit/55fcfac): SV2 bổ sung nghiên cứu dịch vụ, đặc tả API, sơ đồ, kế hoạch test, script/bằng chứng S3, báo cáo nhóm và bản Word. Các link tương đối bên dưới dẫn đến những file đã có trong repository.
 
 ## 2. Thành viên 1: Bùi Nguyễn Nhật Duy
 
