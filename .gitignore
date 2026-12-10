@@ -11,4 +11,11 @@ work/
 .aws/
 *.tfstate
 *.tfstate.*
-!docs/architecture/.gitkeep
+*.tmp
+*.bak
+~$*
+.DS_Store
+Thumbs.db
+docs/checklists/week-1-student-2.md
+local-notes/
+checklists/

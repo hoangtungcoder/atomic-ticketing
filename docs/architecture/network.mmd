@@ -1,0 +1,67 @@
+flowchart TB
+    C["Client Internet"] -->|"HTTPS REST API"| G["Amazon API Gateway\nRegion: us-east-1"]
+
+    subgraph OUT["1. Ngoài VPC (Không NAT)"]
+        A["Purchase Lambda\n(Ngoài VPC)"]
+        O["Order Query Lambda\n(Ngoài VPC)"]
+        Q[["Amazon SQS FIFO\n(purchase.fifo)"]]
+        DLQ[["Amazon SQS FIFO DLQ"]]
+        W["Ticket Worker Lambda\nNgoài VPC | reserved concurrency: chốt sau khi kiểm tra quota"]
+
+        A -->|"SendMessage"| Q
+        Q -.->|"Quá ngưỡng retry"| DLQ
+        Q -->|"Trigger batch 1 dự kiến"| W
+    end
+
+    subgraph VPC_PRI["2. Private subnets của ticketing-vpc (10.20.0.0/16)"]
+        V["Availability Lambda\nSG: ticketing-lambda-sg"]
+        PA["ticketing-private-a\nus-east-1a | 10.20.11.0/24"]
+        PB["ticketing-private-b\nus-east-1b | 10.20.12.0/24"]
+        RT_PRI["ticketing-private-rt\n(Private Route Table)"]
+        K[("ElastiCache Redis OSS dự kiến\nNode đề xuất: cache.t4g.micro\nSG: ticketing-cache-sg\nInbound: TCP 6379 từ ticketing-lambda-sg")]
+        EP["ticketing-ddb-endpoint\nDynamoDB Gateway Endpoint\n(gắn private và public route table theo báo cáo SV1)"]
+
+        V -.->|"VpcConfig: subnet a"| PA
+        V -.->|"VpcConfig: subnet b"| PB
+        PA -.->|"Gắn route table"| RT_PRI
+        PB -.->|"Gắn route table"| RT_PRI
+        V -->|"Đọc cache TCP 6379"| K
+        V -->|"Cache miss / hết TTL"| EP
+        RT_PRI -.->|"Route DynamoDB prefix list"| EP
+    end
+
+    subgraph DATA["3. Lưu trữ & Thông báo"]
+        N["Amazon SNS Standard\n(Gửi email xác nhận)"]
+        D[("Amazon DynamoDB\nEvents + Tickets + Orders\n(TransactWriteItems)")]
+    end
+
+    subgraph VPC_PUB["4. Public subnets của ticketing-vpc (chưa có ứng dụng)"]
+        IGW["ticketing-igw\n(Internet Gateway)"]
+        RT_PUB["ticketing-public-rt\n(0.0.0.0/0 -> IGW)"]
+        PUB_A["ticketing-public-a\nus-east-1a | 10.20.1.0/24"]
+        PUB_B["ticketing-public-b\nus-east-1b | 10.20.2.0/24"]
+
+        PUB_A -.->|"Gắn route table"| RT_PUB
+        PUB_B -.->|"Gắn route table"| RT_PUB
+        RT_PUB -.->|"Default route"| IGW
+        RT_PUB -.->|"Route DynamoDB prefix list"| EP
+    end
+
+    subgraph SUP["5. Nền tảng Learner Lab"]
+        IAM["IAM LabRole có sẵn\n(Gắn toàn bộ Lambda)"]
+        CW["Amazon CloudWatch Logs\n(Thu log & giám sát)"]
+        S3[("Amazon S3 (theo ảnh 10/12)\nTài liệu & bằng chứng\nTag hiện có: Project=HighLoadTicketing, Owner=24110178\nPhần việc: SV2")]
+    end
+
+    G -->|"POST /purchases"| A
+    G -->|"GET /purchases/{id}"| O
+    G -->|"GET /events/{id}/availability"| V
+
+    W -->|"Publish khi CONFIRMED"| N
+    W -->|"Trừ vé & CONFIRMED"| D
+    A -->|"Ghi PENDING"| D
+    O -->|"Đọc Orders"| D
+    EP -->|"Đọc DynamoDB không qua Internet"| D
+
+    N ~~~ IGW
+    D ~~~ CW

@@ -1,0 +1,51 @@
+flowchart TB
+    C["Người mua (Client)"] -->|"HTTPS REST API"| G["Amazon API Gateway\nRegion: us-east-1"]
+
+    subgraph F1["1. Luồng Mua vé (Write Flow)"]
+        A["Purchase Lambda\n(Tạo PENDING; trả 202 sau khi SQS nhận)"]
+        Q[["Amazon SQS FIFO\n(purchase.fifo)"]]
+        X[["Amazon SQS FIFO DLQ\n(Quá ngưỡng retry)"]]
+        W["Ticket Worker Lambda\n(Batch 1 dự kiến; concurrency chốt sau khi kiểm tra quota)"]
+
+        A -->|"2. SendMessage"| Q
+        Q -.->|"Lỗi quá retry"| X
+        Q -->|"3. Trigger batch 1"| W
+    end
+
+    subgraph F2["2. Tra cứu đơn"]
+        R["Order Query Lambda\n(Trả trạng thái đơn)"]
+    end
+
+    subgraph F3["3. Xem chỗ trống (Cache-Aside)"]
+        V["Availability Lambda\n(Trong VPC; dùng hai private subnet)"]
+        K[("Amazon ElastiCache (Redis OSS)\nNode dự kiến: cache.t4g.micro | TTL dự kiến ngắn")]
+
+        V -->|"Đọc hoặc nạp lại cache"| K
+    end
+
+    subgraph DATA["4. Lưu trữ & Thông báo"]
+        N["Amazon SNS Standard"]
+        E["Email xác nhận\n(Hộp thư đã xác nhận)"]
+        D[("Amazon DynamoDB\nEvents + Tickets + Orders\n(TransactWriteItems có điều kiện)")]
+
+        N -->|"6. Gửi email"| E
+    end
+
+    subgraph SUP["5. Nền tảng Learner Lab"]
+        I["IAM LabRole có sẵn\n(Gắn toàn bộ Lambda)"]
+        L["Amazon CloudWatch Logs\n(Thu log & giám sát)"]
+        S[("Amazon S3\nTài liệu, template & bằng chứng")]
+    end
+
+    G -->|"POST /purchases"| A
+    G -->|"GET /purchases/{id}"| R
+    G -->|"GET /events/{id}/availability"| V
+
+    A -->|"1. Tạo đơn PENDING"| D
+    W -->|"4. Giao dịch điều kiện: SOLD + CONFIRMED hoặc hủy"| D
+    W -->|"5. Publish khi CONFIRMED"| N
+    R -->|"Đọc Orders"| D
+    V -->|"Cache miss/hết TTL: đọc qua DDB endpoint"| D
+
+    D ~~~ L
+    E ~~~ I
