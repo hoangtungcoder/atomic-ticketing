@@ -1,17 +1,25 @@
-# Danh sách ảnh bằng chứng Tuần 1 (SV1 - 24110178)
+# Bằng chứng hình ảnh Tuần 1 (`Account 764619658840` — `us-east-1`)
 
-Danh mục 11 nội dung bằng chứng tuần 1 của SV1 (`24110178`). File `docs/reports/sv1_week1_report.docx` nhúng 9 ảnh; một số ảnh ghép nhiều nội dung console/CLI. Các tên bên dưới là nhãn trong danh mục, không phải 11 file PNG riêng trong repository.
+Toàn bộ **12 ảnh bằng chứng PNG** (9 ảnh VPC/IAM/CLI của SV1 + 3 ảnh S3) đã được lưu trực tiếp trong thư mục `docs/evidence/week-1/` (không dùng file Word `.docx` đính kèm).
 
-| Nhãn minh chứng | Nội dung ảnh |
+## 1. Bằng chứng Hạ tầng VPC, IAM & Chi phí — SV1 (`24110178`, ngày 06/12/2026)
+
+| File ảnh | Nội dung minh chứng |
 | :--- | :--- |
-| `01_console_home_cost.png` | AWS Console Home hiển thị Account ID `7646-1965-8840`, Region `us-east-1`, Current month `$0.00`. |
-| `02_sts_caller_identity.png` | CloudShell: `date; aws sts get-caller-identity --region us-east-1`. |
-| `03_labrole_policies.png` | CloudShell: `LabRole` & `ListAttachedRolePolicies`. |
-| `04_labinstanceprofile_lambda_quota.png` | CloudShell: `LabInstanceProfile` & `aws lambda get-account-settings` (`ConcurrentExecutions: 1000`). |
-| `05_elasticache_node_types.png` | ElastiCache `Create cache` hiển thị `Production / Dev/Test / Demo (cache.t4g.micro)`. |
-| `06_cli_create_vpc_subnets_rt.png` | CloudShell: Tạo VPC, IGW, 4 Subnets, 2 Route Tables với tags. |
-| `07_cli_create_ddb_endpoint.png` | CloudShell: Tạo DynamoDB VPC Gateway Endpoint `vpce-09dcbe1027a321108`. |
-| `08_cli_create_security_groups.png` | CloudShell: Tạo `ticketing-lambda-sg`, `ticketing-cache-sg` & rule TCP `6379`. |
-| `09_cli_describe_subnets_sgs.png` | CloudShell: Bảng `DescribeSubnets` & `DescribeSecurityGroups` kèm `date`. |
-| `10_vpc_resource_map.png` | VPC Console: `Resource map` của `ticketing-vpc` (`vpc-02a03b85e332059d9`). |
-| `11_cli_tags_and_cleanup.png` | CloudShell: `GetResources` (11/11 tài nguyên gắn tag `HighLoadTicketing`) & kiểm tra 0 EC2/NAT/ElastiCache. |
+| [sv1_vpc_01.png](sv1_vpc_01.png) | AWS Console Home (`Account ID 7646-1965-8840`, `us-east-1`, chi phí `$0.00`) & CloudShell `sts get-caller-identity`. |
+| [sv1_vpc_02.png](sv1_vpc_02.png) | CloudShell xác minh `LabRole` & `ListAttachedRolePolicies`. |
+| [sv1_vpc_03.png](sv1_vpc_03.png) | CloudShell xác minh `LabInstanceProfile` & `lambda get-account-settings` (`ConcurrentExecutions: 1000`, giới hạn Learner Lab: `10`). |
+| [sv1_vpc_04.png](sv1_vpc_04.png) | ElastiCache `Create cache` khảo sát tùy chọn Redis OSS (`Demo cache.t4g.micro`, chưa tạo cluster để giữ `$0`). |
+| [sv1_vpc_05.png](sv1_vpc_05.png) | CloudShell tạo VPC `vpc-02a03b85e332059d9` (`10.20.0.0/16`), IGW, 4 Subnets (2 Public / 2 Private trên 2 AZ), 2 Route Tables kèm tags. |
+| [sv1_vpc_06.png](sv1_vpc_06.png) | CloudShell tạo DynamoDB VPC Gateway Endpoint `vpce-09dcbe1027a321108` (`$0`) và gắn vào Route Tables. |
+| [sv1_vpc_07.png](sv1_vpc_07.png) | CloudShell tạo Security Groups (`ticketing-lambda-sg`, `ticketing-cache-sg`) & rule Inbound TCP `6379`. |
+| [sv1_vpc_08.png](sv1_vpc_08.png) | VPC Console `Resource map` của `ticketing-vpc` & bảng `DescribeSubnets`, `DescribeSecurityGroups`. |
+| [sv1_vpc_09.png](sv1_vpc_09.png) | CloudShell `resourcegroupstaggingapi get-resources` (11/11 tài nguyên gắn tag `Project=HighLoadTicketing`) & kiểm tra 0 EC2/NAT/ElastiCache (`$0.00`). |
+
+## 2. Bằng chứng S3 Bucket nền tảng (`atomic-ticketing-764619658840-us-east-1`, ngày 10/12/2026)
+
+| File ảnh | Nội dung minh chứng |
+| :--- | :--- |
+| [s3_01.png](s3_01.png) | CloudShell chạy `infra/week1_setup_s3.sh` xác minh Account `764619658840`, `us-east-1`, tags `Project=HighLoadTicketing`, `Owner=24110178`, Block Public Access & `SSE-S3`. |
+| [s3_02.png](s3_02.png) | S3 Console tab **Properties**: bucket `atomic-ticketing-764619658840-us-east-1`, `us-east-1`, thời gian tạo, Tags & Default encryption `SSE-S3`. |
+| [s3_03.png](s3_03.png) | S3 Console tab **Permissions**: xác nhận **Block all public access: On**. |
