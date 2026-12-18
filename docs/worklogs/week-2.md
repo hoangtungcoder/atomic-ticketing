@@ -26,6 +26,6 @@
 | 17–18/12/2026 | 2 giờ | Chuẩn bị collection, environment và script tạo lại dữ liệu thử cho luồng mua, tranh vé, hết vé, cache và SNS. | [Bộ Postman](../../tests/postman/README.md), [hướng dẫn chuẩn bị dữ liệu thử](../../infra/week2/week2_reset_seed_postman.md). |
 | 18/12/2026 | 2 giờ 30 phút | Chạy Postman Desktop trên dữ liệu SV1 bàn giao. Lấy mã đơn của folder 01 cho ca SNS. Lưu một ảnh mỗi request và ghi lại lần chạy lại 05.1. | [Báo cáo Postman và 19 ảnh](../evidence/week-2/postman-report.md). Đủ 19 request, 67 assertion đạt sau khi chạy lại 05.1. |
 
-**Tổng thời lượng SV2: 8 giờ 15 phút.** TC04 (retry của worker), TC05 (redrive vào DLQ) và báo cáo Postman CLI đầy đủ vẫn chờ bằng chứng riêng.
+**Tổng thời lượng SV2: 8 giờ 15 phút.** [Báo cáo Postman Desktop](../evidence/week-2/postman-report.md) đã lưu kết quả của cả 19 request. TC04 (retry của worker) và TC05 (redrive vào DLQ) vẫn chờ bằng chứng riêng.
 
 SV2 dùng ChatGPT Codex để hỗ trợ soạn mã và script, chuẩn bị collection, thao tác Postman, lưu ảnh và tổng hợp báo cáo. Báo cáo bàn giao ghi phần SV1 triển khai trên Learner Lab. Báo cáo Postman ghi kết quả quan sát qua API Gateway.
