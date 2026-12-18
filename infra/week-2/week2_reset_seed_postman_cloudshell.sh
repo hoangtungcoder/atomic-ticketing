@@ -5,8 +5,8 @@ export AWS_PAGER=""
 usage() {
   cat <<'EOF'
 Usage:
-  bash infra/week2/week2_reset_seed_postman_cloudshell.sh          # dry run
-  bash infra/week2/week2_reset_seed_postman_cloudshell.sh --apply  # cleanup + seed
+  bash infra/week-2/week2_reset_seed_postman_cloudshell.sh          # dry run
+  bash infra/week-2/week2_reset_seed_postman_cloudshell.sh --apply  # cleanup + seed
 
 Scope: DynamoDB rows whose eventId starts with show-sv2-. The script never
 purges SQS/DLQ, changes Lambda/API Gateway/SNS/Redis, or touches other events.
@@ -27,7 +27,8 @@ expected_account=764619658840
 prefix=show-sv2-
 
 command -v python3 >/dev/null || { echo "python3 is required" >&2; exit 1; }
-python3 - "$region" "$expected_account" "$prefix" "$apply" <<'PY'
+# Pass Python source as an argument so stdin stays available for confirmation.
+python3 -c "$(cat <<'PY'
 import sys
 from datetime import datetime, timezone
 from uuid import uuid4
@@ -143,7 +144,10 @@ if not apply:
     print("DRY RUN: no AWS data changed. Re-run with --apply to proceed.")
     raise SystemExit(0)
 
-confirmation = input(f"Type DELETE {prefix} to remove only those matching DynamoDB rows: ")
+try:
+    confirmation = input(f"Type DELETE {prefix} to remove only those matching DynamoDB rows: ")
+except EOFError:
+    raise SystemExit("No confirmation received; no AWS data changed.")
 if confirmation != f"DELETE {prefix}":
     raise SystemExit("Confirmation did not match; no AWS data changed.")
 
@@ -204,3 +208,4 @@ print("Folder 04 requires Redis reachable from ticketing-availability and an unc
 print("Folder 05 requires a real order from folder 01 to reach CONFIRMED/SENT; "
       "the script does not forge an Orders row or mark SNS as sent.")
 PY
+)" "$region" "$expected_account" "$prefix" "$apply"

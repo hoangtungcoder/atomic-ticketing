@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Week 2 - Core AWS Services Setup (DynamoDB, SQS FIFO + DLQ, SNS Standard, ElastiCache Subnet Group)
 # Run in AWS CloudShell of SV1's Learner Lab account (764619658840, us-east-1).
-# Usage: bash infra/week2_setup_core.sh [demo-email-for-sns]
+# Usage: bash infra/week-2/week2_setup_core.sh [demo-email-for-sns]
 
 set -euo pipefail
 export AWS_PAGER=""
@@ -110,7 +110,7 @@ if [[ -n "$DEMO_EMAIL" ]]; then
     --region "$REGION" >/dev/null
   echo "[SNS] Subscription request sent to $DEMO_EMAIL — check your inbox and click Confirm!"
 else
-  echo "[SNS] Tip: pass an email arg to subscribe, e.g. bash infra/week2_setup_core.sh your@email.com"
+  echo "[SNS] Tip: pass an email arg to subscribe, e.g. bash infra/week-2/week2_setup_core.sh your@email.com"
 fi
 
 # ------------------------------------------------------------------
@@ -132,6 +132,6 @@ fi
 echo ""
 echo "=== DONE: Week 2 Core Services Ready ($0 idle cost) ==="
 echo "Next steps:"
-echo "  1. Seed test data : python3 infra/week2_seed_data.py"
-echo "  2. (When testing TC07) Start Redis: bash infra/week2_setup_redis.sh"
-echo "  3. Deploy SV1 Lambdas: bash infra/week2_deploy_sv1_lambdas.sh"
+echo "  1. Seed test data : python3 infra/week-2/week2_seed_data.py"
+echo "  2. (When testing TC07) Start Redis: bash infra/week-2/week2_setup_redis.sh"
+echo "  3. Deploy SV1 Lambdas: bash infra/week-2/week2_deploy_sv1_lambdas.sh"

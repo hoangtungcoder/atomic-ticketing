@@ -3,13 +3,13 @@
 Gửi script này cho SV1 chạy trong CloudShell đã đăng nhập đúng Learner Lab:
 
 ```bash
-bash infra/week2/week2_reset_seed_postman_cloudshell.sh
+bash infra/week-2/week2_reset_seed_postman_cloudshell.sh
 ```
 
 Lệnh đầu chỉ chạy **dry run**. Kiểm tra đúng account `764619658840`, API `ticketing-sv2-week2`, stage `week2`, ba route và số dòng DynamoDB được tìm thấy. Nếu đúng, chạy:
 
 ```bash
-bash infra/week2/week2_reset_seed_postman_cloudshell.sh --apply
+bash infra/week-2/week2_reset_seed_postman_cloudshell.sh --apply
 ```
 
 Script yêu cầu nhập `DELETE show-sv2-` trước khi xóa. Nó chỉ xóa hàng trong ba bảng DynamoDB có `eventId` bắt đầu bằng `show-sv2-`, sau đó tạo bốn event mới: event chính có hai vé, race event còn đúng một vé, sold-out event có tồn bằng không, và event cache chưa từng được đọc. Nếu còn order `PENDING` thuộc prefix này, script dừng để worker xử lý trước.

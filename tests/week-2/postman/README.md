@@ -10,7 +10,7 @@
 Chạy thư mục `01` bằng Postman CLI từ thư mục gốc của repo. Có thể điền giá trị thật vào bản environment cục bộ hoặc truyền chúng bằng `--env-var` như dưới đây.
 
 ```powershell
-postman collection run tests/postman/week2-sv2.postman_collection.json -e tests/postman/week2-lab.postman_environment.json -i "01 - Luong mua va gui lai" --env-var "baseUrl=INVOKE_URL_CUA_SV1" --env-var "eventId=EVENT_ID_CUA_SV1" --env-var "ticketId=T-002" --bail failure -r cli,json --reporter-json-export work/week2-postman-results.json
+postman collection run tests/week-2/postman/week2-sv2.postman_collection.json -e tests/week-2/postman/week2-lab.postman_environment.json -i "01 - Luong mua va gui lai" --env-var "baseUrl=INVOKE_URL_CUA_SV1" --env-var "eventId=EVENT_ID_CUA_SV1" --env-var "ticketId=T-002" --bail failure -r cli,json --reporter-json-export work/week2-postman-results.json
 ```
 
 Thư mục `work/` cần có sẵn nếu xuất báo cáo vào đó. Cú pháp chọn thư mục, truyền biến và xuất báo cáo theo [tài liệu Postman CLI](https://learning.postman.com/docs/postman-cli/postman-cli-collections/postman-collection-run).

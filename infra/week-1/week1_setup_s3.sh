@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Week 1 - S3 foundation, SV2's assigned work. Run in the shared AWS Learner Lab account of SV1.
 # OWNER follows the shared Learner Lab account holder (SV1); SV2 performed the S3 work.
-# Usage: bash infra/week1_setup_s3.sh [globally-unique-bucket-name]
+# Usage: bash infra/week-1/week1_setup_s3.sh [globally-unique-bucket-name]
 
 set -euo pipefail
 export AWS_PAGER=""

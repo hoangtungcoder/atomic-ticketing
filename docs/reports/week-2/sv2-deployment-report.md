@@ -23,7 +23,7 @@
 ## 2. Các bước đã thực hiện & kết quả xác minh
 
 1. **Triển khai gói `week2-sv2-cloudshell.zip` trên AWS CloudShell**:
-   - Đã chạy `bash infra/week2/week2_deploy_sv2_cloudshell.sh --public` đúng tài khoản `764619658840`, region `us-east-1`, dùng `LabRole` và gắn tag `Project=HighLoadTicketing`, `Owner=24110374`.
+   - Đã chạy `bash infra/week-2/week2_deploy_sv2_cloudshell.sh --public` đúng tài khoản `764619658840`, region `us-east-1`, dùng `LabRole` và gắn tag `Project=HighLoadTicketing`, `Owner=24110374`.
    - Đã tạo 2 hàm Lambda SV2 (`ticketing-sv2-purchase`, `ticketing-sv2-order-query`, mỗi hàm `Reserved Concurrency = 2` → tổng toàn nhóm `9/10` trong giới hạn Learner Lab).
    - Giữ nguyên mã, cấu hình VPC và concurrency của 2 hàm SV1 (`ticketing-ticket-worker`, `ticketing-availability`), không chạm vào sự kiện `show-01`.
 2. **Phát hiện & khôi phục SQS FIFO Trigger**:
@@ -38,15 +38,15 @@
 
 ---
 
-## 3. Danh mục ảnh bằng chứng đi kèm (`evidence/`)
+## 3. Bằng chứng triển khai
 
 | File ảnh | Nội dung minh chứng |
 | :--- | :--- |
-| [evidence/01_apigw_sv2_routes.png](evidence/01_apigw_sv2_routes.png) | API Gateway Console (`ticketing-sv2-week2`, `l76kmii5u3`) hiển thị đủ 3 route (`POST /purchases`, `GET /purchases/{orderId}`, `GET /events/{eventId}/availability`), Account ID `7646-1965-8840`, Region `us-east-1`. |
-| [evidence/02_cloudshell_deploy_and_sqs_enabled.png](evidence/02_cloudshell_deploy_and_sqs_enabled.png) | CloudShell output chạy `week2_deploy_sv2_cloudshell.sh --public` in `Postman baseUrl`, `eventId`, `ticketId` và xác nhận bật lại SQS FIFO trigger của `ticketing-ticket-worker` lên **`Enabled`**. |
-| [evidence/03_pretest_state_ddb_sqs_apigw.png](evidence/03_pretest_state_ddb_sqs_apigw.png) | Kiểm tra trước khi test (`15:16 UTC`): `show-sv2-1ad422385419` (`remaining = 2`), `T-001` & `T-002` `AVAILABLE`, `0` đơn hàng, `0` SQS/DLQ message, 3 route API Gateway `AuthorizationType = NONE`. |
+| [01_apigw_sv2_routes.png](../../evidence/week-2/sv2/deployment/01_apigw_sv2_routes.png) | API Gateway Console (`ticketing-sv2-week2`, `l76kmii5u3`) hiển thị đủ 3 route (`POST /purchases`, `GET /purchases/{orderId}`, `GET /events/{eventId}/availability`), Account ID `7646-1965-8840`, Region `us-east-1`. |
+| [02_cloudshell_deploy_and_sqs_enabled.png](../../evidence/week-2/sv2/deployment/02_cloudshell_deploy_and_sqs_enabled.png) | CloudShell output chạy `week2_deploy_sv2_cloudshell.sh --public` in `Postman baseUrl`, `eventId`, `ticketId` và xác nhận bật lại SQS FIFO trigger của `ticketing-ticket-worker` lên **`Enabled`**. |
+| [03_pretest_state_ddb_sqs_apigw.png](../../evidence/week-2/sv2/deployment/03_pretest_state_ddb_sqs_apigw.png) | Kiểm tra trước khi test (`15:16 UTC`): `show-sv2-1ad422385419` (`remaining = 2`), `T-001` & `T-002` `AVAILABLE`, `0` đơn hàng, `0` SQS/DLQ message, 3 route API Gateway `AuthorizationType = NONE`. |
 
 ---
 
 ## 4. Lưu ý sau khi SV2 chạy Postman xong
-- Sau khi hoàn tất các ca test Postman, SV2 gửi lại danh sách `orderId` cần đối chiếu (DynamoDB / CloudWatch / SQS-DLQ) và báo SV1 chạy lại `bash infra/week2/week2_deploy_sv2_cloudshell.sh --iam` để khóa quyền công khai stage `week2` về `AWS_IAM`.
+- Sau khi hoàn tất các ca test Postman, SV2 gửi lại danh sách `orderId` cần đối chiếu (DynamoDB / CloudWatch / SQS-DLQ) và báo SV1 chạy lại `bash infra/week-2/week2_deploy_sv2_cloudshell.sh --iam` để khóa quyền công khai stage `week2` về `AWS_IAM`.

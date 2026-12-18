@@ -7,7 +7,7 @@
 **Nhóm Capstone:** Bùi Nguyễn Nhật Duy (24110178, SV1) và Tống Hoàng Tùng (24110374, SV2)
 
 **Môi trường thực hành:** AWS Learner Lab, Account ID `764619658840`, Region `us-east-1`
-**Tổng thời gian tuần 1:** 16,5 giờ theo [worklog nhóm](../worklogs/week-1.md): SV1 8,5 giờ, SV2 xác nhận 8,0 giờ.
+**Tổng thời gian tuần 1:** 16,5 giờ theo [worklog nhóm](../../worklogs/week-1.md): SV1 8,5 giờ, SV2 xác nhận 8,0 giờ.
 
 ## 1. Phạm vi tuần 1
 
@@ -26,7 +26,7 @@ SV1 phụ trách môi trường Learner Lab, VPC, subnet, route table, Security 
 | ElastiCache | Redis OSS dự kiến giữ số vé tham khảo với TTL ngắn. Availability Lambda trong private subnet đọc cache; khi miss/hết TTL thì đọc DynamoDB qua gateway endpoint. | Chưa tạo cache. |
 | SNS | Standard topic gửi email demo sau khi đơn được xác nhận; cần kiểm thử xử lý gửi lặp. | Chưa tạo topic/subscription. |
 
-Chi tiết lý do chọn, cách kết nối và bằng chứng cần thu thập nằm trong [bảng nghiên cứu dịch vụ](week-1-student-2-services.md). Nhóm chọn một `ticketId` xác định cho mỗi yêu cầu mua trong phiên bản lab để kiểm tra trực tiếp việc hai người tranh cùng vé. Nếu chuyển sang bán theo số lượng, nhóm cần thiết kế thêm bước cấp mã vé duy nhất.
+Chi tiết lý do chọn, cách kết nối và bằng chứng cần thu thập nằm trong [bảng nghiên cứu dịch vụ](sv2-services.md). Nhóm chọn một `ticketId` xác định cho mỗi yêu cầu mua trong phiên bản lab để kiểm tra trực tiếp việc hai người tranh cùng vé. Nếu chuyển sang bán theo số lượng, nhóm cần thiết kế thêm bước cấp mã vé duy nhất.
 
 ## 3. Luồng mua vé và điều kiện chống overselling
 
@@ -35,15 +35,15 @@ Chi tiết lý do chọn, cách kết nối và bằng chứng cần thu thập 
 3. Nếu message chạy lại, Worker đọc trạng thái đơn trước khi xử lý tiếp. Trường hợp vé đã thuộc đơn khác hoặc hết vé được ghi thành trạng thái từ chối phù hợp. Lỗi tạm thời phải retry, không được biến thành đơn từ chối.
 4. Client tra cứu `GET /purchases/{orderId}` để nhận trạng thái cuối. Availability API trả số tồn tham khảo từ cache; giao dịch bán luôn dựa trên DynamoDB. Email SNS chỉ phát sau khi đơn `CONFIRMED`.
 
-FIFO giúp giữ thứ tự trong từng nhóm sự kiện và giảm message trùng trong cửa sổ deduplication; điều kiện ghi trong DynamoDB là cơ chế quyết định chống bán trùng. Các giới hạn còn phải giải trong tuần 2 là đơn `PENDING` nếu gửi SQS thất bại mà client không retry, và email SNS có thể lặp khi Worker chạy lại. Xem [đặc tả API, dữ liệu và retry](../architecture/purchase-flow.md).
+FIFO giúp giữ thứ tự trong từng nhóm sự kiện và giảm message trùng trong cửa sổ deduplication; điều kiện ghi trong DynamoDB là cơ chế quyết định chống bán trùng. Các giới hạn còn phải giải trong tuần 2 là đơn `PENDING` nếu gửi SQS thất bại mà client không retry, và email SNS có thể lặp khi Worker chạy lại. Xem [đặc tả API, dữ liệu và retry](../../architecture/purchase-flow.md).
 
-- [Sơ đồ logic, bản Mermaid](../architecture/logical.mmd), [bản SVG](../architecture/logical.svg).
-- [Sơ đồ mạng, bản Mermaid](../architecture/network.mmd), [bản SVG](../architecture/network.svg).
-- [Kế hoạch kiểm thử](../architecture/test-plan.md): hai đơn tranh một vé qua FIFO, hai giao dịch DynamoDB tranh cùng item trong bài test thành phần, retry, DLQ, cache và bài tải 500 request/100 vé. Đây là kết quả mong đợi, chưa phải kết quả đo.
+- [Sơ đồ logic, bản Mermaid](../../architecture/logical.mmd), [bản SVG](../../architecture/logical.svg).
+- [Sơ đồ mạng, bản Mermaid](../../architecture/network.mmd), [bản SVG](../../architecture/network.svg).
+- [Kế hoạch kiểm thử](../../architecture/test-plan.md): hai đơn tranh một vé qua FIFO, hai giao dịch DynamoDB tranh cùng item trong bài test thành phần, retry, DLQ, cache và bài tải 500 request/100 vé. Đây là kết quả mong đợi, chưa phải kết quả đo.
 
 ## 4. Hạ tầng AWS đã ghi nhận
 
-Theo [báo cáo SV1](sv1_week1_report.md) và [9 ảnh bằng chứng VPC/IAM của SV1](../evidence/week-1/README.md), SV1 đã tạo hạ tầng mạng ngày 06/12/2026. Bảng dưới ghi các ID từ báo cáo đó.
+Theo [báo cáo SV1](sv1-report.md) và [9 ảnh bằng chứng VPC/IAM của SV1](../../evidence/week-1/README.md), SV1 đã tạo hạ tầng mạng ngày 06/12/2026. Bảng dưới ghi các ID từ báo cáo đó.
 
 | Thành phần | Giá trị theo báo cáo SV1 | Dùng để làm gì |
 | --- | --- | --- |
@@ -57,7 +57,7 @@ Theo [báo cáo SV1](sv1_week1_report.md) và [9 ảnh bằng chứng VPC/IAM c�
 
 Script của SV1 gắn `Project=HighLoadTicketing`, `Owner=24110178` khi tạo 11 tài nguyên mạng; ảnh kiểm tra bằng `resourcegroupstaggingapi` lọc theo `Project`, chưa hiển thị riêng giá trị `Owner` của từng tài nguyên sau khi tạo. Script kiểm tra trong repo đã bổ sung bộ lọc cả hai tag cho lần đối chiếu tiếp theo; chưa có ảnh chạy lệnh bổ sung này. Ảnh của SV1 cũng ghi không có EC2, NAT Gateway hay ElastiCache đang chạy và chi phí `$0.00` tại thời điểm kiểm tra ngày 06/12; số này chưa phải chi phí cuối đợt. SV1 đã kiểm tra `LabRole`/`LabInstanceProfile` có sẵn; nhóm dự kiến dùng chúng khi triển khai, không tạo IAM user/role mới. Báo cáo SV1 ghi Lambda API quota `ConcurrentExecutions=1000` và nêu giới hạn Learner Lab là 10; giá trị reserved concurrency cụ thể vẫn cần kiểm tra khi triển khai và tính chung với các Lambda nhận/tra cứu API. [Thiết kế VPC của SV1](https://github.com/hoangtungcoder/atomic-ticketing/blob/41a4234/docs/architecture/vpc_network_design.md) và [script tạo hạ tầng](https://github.com/hoangtungcoder/atomic-ticketing/blob/41a4234/infra/week1_setup_vpc.sh) đã được đưa vào repo chung.
 
-SV2 đã chuẩn bị bucket `atomic-ticketing-764619658840-us-east-1` ngày 10/12/2026 trong account chung. Ba ảnh S3 ([s3_01.png](../evidence/week-1/s3_01.png), [s3_02.png](../evidence/week-1/s3_02.png), [s3_03.png](../evidence/week-1/s3_03.png)) cho thấy Account ID, Region, mốc thời gian, bucket, tag `Project=HighLoadTicketing`/`Owner=24110178`, `SSE-S3` và Block Public Access. [Script S3](../../infra/week1_setup_s3.sh) đã có trong repo.
+SV2 đã chuẩn bị bucket `atomic-ticketing-764619658840-us-east-1` ngày 10/12/2026 trong account chung. Ba ảnh S3 ([s3_01.png](../../evidence/week-1/sv2/s3_01.png), [s3_02.png](../../evidence/week-1/sv2/s3_02.png), [s3_03.png](../../evidence/week-1/sv2/s3_03.png)) cho thấy Account ID, Region, mốc thời gian, bucket, tag `Project=HighLoadTicketing`/`Owner=24110178`, `SSE-S3` và Block Public Access. [Script S3](../../../infra/week-1/week1_setup_s3.sh) đã có trong repo.
 
 ## 5. Worklog, bằng chứng và việc cần tiếp tục
 
@@ -67,7 +67,7 @@ SV2 đã chuẩn bị bucket `atomic-ticketing-764619658840-us-east-1` ngày 10/
 | Tống Hoàng Tùng, 24110374 | Nghiên cứu dịch vụ, đặc tả API/dữ liệu, sơ đồ, kế hoạch test/báo cáo và S3. | 8,0 |
 | **Tổng** | | **16,5** |
 
-SV2 đã xác nhận tổng 8 giờ thực tế; ngày và giờ của từng việc tài liệu trong [worklog](../worklogs/week-1.md) được phân bổ theo yêu cầu của SV2, còn ngày S3 đối chiếu bằng ảnh. Toàn bộ **12 ảnh bằng chứng PNG** (9 ảnh VPC/IAM của SV1 và 3 ảnh S3) được lưu trực tiếp trong [thư mục `docs/evidence/week-1/`](../evidence/week-1/README.md). Tài liệu SV2 đã được đẩy lên Git tại commit `55fcfac`; commit SV1 `41a4234` cũng có trong repo chung. Chưa có bằng chứng AWS cho các dịch vụ ứng dụng hoặc kết quả test chống overselling; các phần đó thuộc giai đoạn triển khai và kiểm thử tiếp theo.
+SV2 đã xác nhận tổng 8 giờ thực tế; ngày và giờ của từng việc tài liệu trong [worklog](../../worklogs/week-1.md) được phân bổ theo yêu cầu của SV2, còn ngày S3 đối chiếu bằng ảnh. Toàn bộ **12 ảnh bằng chứng PNG** (9 ảnh VPC/IAM của SV1 và 3 ảnh S3) được lưu trực tiếp trong [thư mục `docs/evidence/week-1/`](../../evidence/week-1/README.md). Tài liệu SV2 đã được đẩy lên Git tại commit `55fcfac`; commit SV1 `41a4234` cũng có trong repo chung. Chưa có bằng chứng AWS cho các dịch vụ ứng dụng hoặc kết quả test chống overselling; các phần đó thuộc giai đoạn triển khai và kiểm thử tiếp theo.
 
 Tuần 2 nhóm dự kiến tạo bảng DynamoDB, queue FIFO/DLQ, Lambda, API Gateway, cache và SNS rồi kiểm thử từng thành phần. Các cấu hình dự kiến trong sơ đồ như node `cache.t4g.micro`, TTL ngắn, batch size 1 và worker reserved concurrency chỉ được chốt sau khi kiểm tra quyền, quota, chi phí và kết quả chạy thật.
 

@@ -4,7 +4,7 @@ export AWS_PAGER=""
 
 usage() {
   cat <<'EOF'
-Usage: bash infra/week2/week2_deploy_sv2_cloudshell.sh --iam|--public
+Usage: bash infra/week-2/week2_deploy_sv2_cloudshell.sh --iam|--public
   --iam     Require signed AWS requests to call the API.
   --public  Allow Postman calls without AWS credentials. Use only for the agreed test window.
 Deploys the SV2 Lambdas and three HTTP API routes, then seeds a fresh two-ticket test event.

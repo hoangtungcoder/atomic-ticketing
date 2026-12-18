@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Week 2 - Create temporary ElastiCache Redis OSS cluster (cache.t4g.micro) for TC07 testing.
-# IMPORTANT: Run infra/week2_cleanup_redis.sh right after capturing TC07 evidence to preserve Learner Lab budget!
+# IMPORTANT: Run infra/week-2/week2_cleanup_redis.sh right after capturing TC07 evidence to preserve Learner Lab budget!
 
 set -euo pipefail
 export AWS_PAGER=""
@@ -50,4 +50,4 @@ echo ""
 echo "=== ElastiCache Redis READY ==="
 echo "REDIS_HOST=$REDIS_HOST"
 echo "REDIS_PORT=6379"
-echo "Remember to run: bash infra/week2_cleanup_redis.sh after TC07 testing!"
+echo "Remember to run: bash infra/week-2/week2_cleanup_redis.sh after TC07 testing!"

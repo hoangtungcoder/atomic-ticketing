@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Week 2 Component Tests for SV1 (TC10, TC08, TC07).
-Run in AWS CloudShell: python3 tests/week2_test_sv1_components.py
+Run in AWS CloudShell: python3 tests/week-2/week2_test_sv1_components.py
 """
 import concurrent.futures
 import json

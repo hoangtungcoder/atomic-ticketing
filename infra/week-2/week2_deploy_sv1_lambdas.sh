@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Week 2 - Deploy SV1 Lambdas (ticketing-ticket-worker & ticketing-availability) using LabRole.
-# Usage: bash infra/week2_deploy_sv1_lambdas.sh [REDIS_HOST]
+# Usage: bash infra/week-2/week2_deploy_sv1_lambdas.sh [REDIS_HOST]
 # If REDIS_HOST is omitted, script auto-detects ticketing-redis endpoint (or leaves empty for DynamoDB fallback).
 
 set -euo pipefail
@@ -137,4 +137,4 @@ echo "[Lambda] $AVAIL_FN Reserved Concurrency set to 2 (total SV1 reserved = 5/1
 
 echo ""
 echo "=== DONE: Both SV1 Lambdas Deployed ==="
-echo "Run component tests: python3 tests/week2_test_sv1_components.py"
+echo "Run component tests: python3 tests/week-2/week2_test_sv1_components.py"

@@ -1,18 +1,25 @@
 # High-load event ticketing system
 
-Dự án môn Điện toán đám mây, nhóm Capstone. Nhóm thiết kế hệ thống bán vé dự kiến dùng API Gateway, Lambda, SQS FIFO, DynamoDB, ElastiCache và SNS để xử lý nhiều yêu cầu mua cùng lúc mà không bán trùng vé.
+Dự án môn Điện toán đám mây, nhóm Capstone. Hệ thống bán vé dùng API Gateway, Lambda, SQS FIFO, DynamoDB, ElastiCache và SNS để xử lý yêu cầu mua và ngăn hai đơn cùng mua một vé.
 
-## Tài liệu và mã nguồn
+## Hồ sơ theo tuần
 
-- `docs/architecture/` lưu sơ đồ và mô tả kiến trúc.
-- `docs/worklogs/` lưu nhật ký công việc từng tuần.
-- `docs/reports/` lưu báo cáo từng tuần và báo cáo cuối.
-- `docs/evidence/` lưu ảnh bằng chứng AWS theo tuần.
-- `src/` sẽ lưu mã nguồn API và worker.
-- `infra/` lưu script và template hạ tầng.
-- `tests/` sẽ lưu kịch bản và kết quả kiểm thử khi triển khai.
+| Tuần | Báo cáo nhóm | Hồ sơ nộp | Nhật ký | Bằng chứng |
+|---|---|---|---|---|
+| 1 | [Nghiên cứu và hạ tầng nền](docs/reports/week-1/group-report.md) | [Tóm tắt tuần 1](docs/reports/week-1/submission-summary.md) | [Worklog tuần 1](docs/worklogs/week-1.md) | [12 ảnh](docs/evidence/week-1/README.md) |
+| 2 | [Triển khai và kiểm thử luồng mua](docs/reports/week-2/group-report.md) | [Tóm tắt tuần 2](docs/reports/week-2/submission-summary.md) | [Worklog tuần 2](docs/worklogs/week-2.md) | [30 ảnh](docs/evidence/week-2/README.md) |
 
-Báo cáo tuần 1: [bản Markdown](docs/reports/week-1-group-report.md), [bản Word](docs/reports/week-1-group-report.docx), [tóm tắt theo thành viên và commit](docs/reports/week-1-submission-summary.md), [worklog](docs/worklogs/week-1.md).
+## Quy ước thư mục
+
+| Thư mục | Nội dung |
+|---|---|
+| [docs/architecture](docs/architecture) | Sơ đồ, đặc tả luồng mua và kế hoạch kiểm thử dùng chung. |
+| [docs/reports](docs/reports) | Báo cáo Markdown theo `week-N`. Mỗi tuần có `group-report.md` và `submission-summary.md`. |
+| [docs/evidence](docs/evidence) | Ảnh theo tuần và thành viên. `README.md` của mỗi tuần dẫn tới ảnh và báo cáo liên quan. |
+| [docs/worklogs](docs/worklogs) | Nhật ký của cả nhóm, một file `week-N.md` cho mỗi tuần. |
+| [infra](infra) | Script triển khai, chuẩn bị dữ liệu và dọn tài nguyên theo tuần. Chạy lệnh từ thư mục gốc repo. |
+| [src](src) | Mã Lambda theo chức năng, dùng chung qua các tuần. |
+| [tests](tests) | Script kiểm thử theo tuần. Collection và environment tuần 2 nằm trong [tests/week-2/postman](tests/week-2/postman). |
 
 Tài nguyên AWS chỉ sử dụng `us-east-1` hoặc `us-west-2`, role có sẵn `LabRole`/`LabInstanceProfile`, và tags `Project`/`Owner`. Ghi cấu hình đã triển khai và kết quả thực tế vào báo cáo. Không commit thông tin đăng nhập, khóa truy cập hoặc dữ liệu nhạy cảm.
 
