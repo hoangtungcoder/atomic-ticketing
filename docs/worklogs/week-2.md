@@ -15,6 +15,8 @@
 | 14/12/2026 (Tối) | 1.5 giờ | Chạy test thành phần **TC10**, **TC08**, **TC07** (Pass 100%), xóa cụm ElastiCache Redis kiểm tra 0 EC2/NAT/Redis chạy ngầm, test lại TC07 fallback (`dynamodb_fallback`), chuẩn hóa 8 ảnh PNG và push nhánh `week2/sv1-core-services`. | Ảnh `w2_05` → `w2_08` trong `docs/evidence/week-2/`. |
 | **Tổng SV1** | **8.5 giờ** | | |
 
+Ngày 18/12/2026, SV1 bổ sung ảnh CloudShell sau phiên Postman. Ảnh ghi nhận ba route ở chế độ `AWS_IAM`, Redis đang `deleting` và hai bộ đếm SQS bằng 0 tại lúc kiểm tra. [Bằng chứng sau kiểm thử](../evidence/week-2/README.md#đối-chiếu-sau-phiên-postman-cuối)
+
 ---
 
 ## 2. Sinh viên 2 — Tống Hoàng Tùng (`24110374`)

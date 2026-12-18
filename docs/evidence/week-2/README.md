@@ -1,5 +1,7 @@
 # Bằng chứng tuần 2
 
+Hồ sơ gồm 32 ảnh, trong đó có 2 ảnh SV1 bổ sung sau phiên Postman cuối.
+
 - [Bàn giao triển khai phần SV2](../../reports/week-2/sv2-deployment-report.md) có 3 ảnh về các route API Gateway, triển khai CloudShell và trạng thái DynamoDB/SQS trước khi chạy test.
 - [Kết quả Postman của SV2](../../reports/week-2/sv2-postman-report.md) có 19 ảnh, mỗi ảnh tương ứng một request.
 - [Worklog tuần 2 của nhóm](../../worklogs/week-2.md) ghi công việc của cả hai sinh viên.
@@ -19,3 +21,10 @@ Tám ảnh SV1 dưới đây ghi lại quá trình triển khai và kiểm thử
 | [w2_06_tc08_sns_email_received.png](sv1/w2_06_tc08_sns_email_received.png) | `12:52:46Z` | Hộp thư `24110178@student.hcmute.edu.vn` nhận email xác nhận từ AWS Notifications (`[HighLoadTicketing] Order Confirmed: ord-tc08-5c6a59`). |
 | [w2_07_cleanup_redis_zero_cost.png](sv1/w2_07_cleanup_redis_zero_cost.png) | `12:55:11Z` | CloudShell chạy `week2_cleanup_redis.sh`: xóa `ticketing-redis` (`deleting`), xác nhận 0 EC2 chạy, 0 NAT Gateway. |
 | [w2_08_tc07_redis_deleted_fallback.png](sv1/w2_08_tc07_redis_deleted_fallback.png) | `13:03:17Z` | `describe-cache-clusters` trống (0 cụm Redis đang chạy) và `ticketing-availability` trả HTTP `200`, `"source": "dynamodb_fallback"` qua DynamoDB Gateway Endpoint (`$0`). |
+
+## Đối chiếu sau phiên Postman cuối
+
+| Ảnh | Kết quả đọc được |
+|---|---|
+| [Dọn tài nguyên và khóa API](sv1/post-test/01_cleanup_and_iam_routes.jpg) | CloudShell lúc 04:21:15 UTC ngày 18/12/2026 tại account `764619658840`, region `us-east-1`. Cụm `ticketing-redis` đang `deleting`. Kết quả kiểm tra ghi 0 EC2 đang chạy, 0 NAT Gateway và 0 RDS. Cả ba route của API Gateway có `AuthorizationType=AWS_IAM`. |
+| [Đối chiếu SQS sau Postman](sv1/post-test/02_sqs_after_postman.jpg) | Kết quả `GetQueueAttributes` ghi `ApproximateNumberOfMessages=0` và `ApproximateNumberOfMessagesNotVisible=0` tại lúc kiểm tra. Ảnh không hiển thị rõ mã đơn, trạng thái vé, số tồn DynamoDB hay kết quả DLQ. |

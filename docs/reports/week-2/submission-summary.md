@@ -1,7 +1,7 @@
 # High-load event ticketing system · Kết quả tuần 2
 
 - Repository [atomic-ticketing](https://github.com/hoangtungcoder/atomic-ticketing), nhánh [week2/sv2-integration](https://github.com/hoangtungcoder/atomic-ticketing/tree/week2/sv2-integration).
-- Hồ sơ gồm [báo cáo nhóm](https://github.com/hoangtungcoder/atomic-ticketing/blob/f27f326502b909bf691bbec89c59d1c96ba5cba6/docs/reports/week-2/group-report.md), [worklog](https://github.com/hoangtungcoder/atomic-ticketing/blob/f27f326502b909bf691bbec89c59d1c96ba5cba6/docs/worklogs/week-2.md) và [danh mục 30 ảnh PNG](https://github.com/hoangtungcoder/atomic-ticketing/blob/f27f326502b909bf691bbec89c59d1c96ba5cba6/docs/evidence/week-2/README.md).
+- Hồ sơ gồm [báo cáo nhóm](https://github.com/hoangtungcoder/atomic-ticketing/blob/week2/sv2-integration/docs/reports/week-2/group-report.md), [worklog](https://github.com/hoangtungcoder/atomic-ticketing/blob/week2/sv2-integration/docs/worklogs/week-2.md) và [danh mục 32 ảnh](https://github.com/hoangtungcoder/atomic-ticketing/blob/week2/sv2-integration/docs/evidence/week-2/README.md).
 - Thời lượng theo worklog là **16 giờ 45 phút**, gồm SV1 8 giờ 30 phút và SV2 8 giờ 15 phút.
 
 ## 1. Commit minh chứng
@@ -21,7 +21,7 @@ SV2 viết Purchase Lambda và Order Query Lambda, chuẩn bị script nối ba 
 
 ## 4. Phạm vi đã bàn giao
 
-Hồ sơ có 8 ảnh kiểm thử thành phần SV1, 3 ảnh triển khai AWS và 19 ảnh Postman. Nhóm xác nhận đã dọn tài nguyên sau phiên Postman cuối. TC04 retry, TC05 DLQ và bài tải 500 request TC09 còn chờ kiểm thử.
+Hồ sơ có 8 ảnh kiểm thử thành phần SV1, 3 ảnh triển khai AWS, 19 ảnh Postman và 2 ảnh đối chiếu sau phiên cuối. Ảnh CloudShell xác nhận ba route đã về `AWS_IAM` và Redis ở trạng thái `deleting` tại thời điểm chụp. Hai bộ đếm xấp xỉ của SQS cùng bằng 0. TC04 retry, TC05 DLQ và bài tải 500 request TC09 còn chờ kiểm thử. [Ảnh dọn tài nguyên](https://github.com/hoangtungcoder/atomic-ticketing/blob/week2/sv2-integration/docs/evidence/week-2/sv1/post-test/01_cleanup_and_iam_routes.jpg) · [Ảnh đối chiếu SQS](https://github.com/hoangtungcoder/atomic-ticketing/blob/week2/sv2-integration/docs/evidence/week-2/sv1/post-test/02_sqs_after_postman.jpg)
 
 ## 5. Khai báo sử dụng AI
 

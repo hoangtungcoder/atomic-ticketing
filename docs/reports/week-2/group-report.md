@@ -2,7 +2,7 @@
 
 **Nhóm Capstone · 12–18/12/2026 · AWS Learner Lab `764619658840` · `us-east-1`**
 
-Nhóm đã triển khai ba route trên stage `week2` và kiểm tra luồng mua vé trên AWS. SV1 kiểm thử giao dịch DynamoDB, Redis và SNS ở cấp thành phần. SV2 chạy đủ 19 request trong Postman Desktop, ghi nhận 67 assertion đạt sau khi chạy lại ca SNS. Hồ sơ có 30 ảnh, gồm 8 ảnh kiểm thử thành phần, 3 ảnh bàn giao triển khai và 19 ảnh Postman. [Danh mục bằng chứng](../../evidence/week-2/README.md)
+Nhóm đã triển khai ba route trên stage `week2` và kiểm tra luồng mua vé trên AWS. SV1 kiểm thử giao dịch DynamoDB, Redis và SNS ở cấp thành phần. SV2 chạy đủ 19 request trong Postman Desktop, ghi nhận 67 assertion đạt sau khi chạy lại ca SNS. Hồ sơ có 32 ảnh, gồm 8 ảnh kiểm thử thành phần, 3 ảnh bàn giao triển khai, 19 ảnh Postman và 2 ảnh kiểm tra sau phiên cuối. [Danh mục bằng chứng](../../evidence/week-2/README.md)
 
 ## Phân công và kết quả bàn giao
 
@@ -37,12 +37,16 @@ Ngày 14/12, SV1 gửi hai giao dịch đồng thời cho cùng một vé trong 
 
 Folder 01 có 29 assertion đạt. Lượt chạy folder 02–05 có 35 assertion đạt ở folder 02–04 và một lỗi `404` ở 05.1 do chép sai mã đơn. Lần chạy lại 05.1 với mã lấy từ log 01.5 đạt cả 3 assertion. Tổng 67 gồm các assertion chạy lặp khi Postman chờ trạng thái thay đổi. Ảnh email của SV1 thuộc đơn TC08 của phiên kiểm thử thành phần. [Chi tiết lần chạy và từng ảnh Postman](sv2-postman-report.md)
 
+## Kiểm tra AWS sau phiên Postman cuối
+
+Ảnh SV1 chụp lúc 04:21:15 UTC ngày 18/12/2026 ghi cả ba route ở chế độ `AWS_IAM`. Cụm Redis đang `deleting` và các bộ đếm EC2 đang chạy, NAT Gateway và RDS đều bằng 0. Mốc trong ảnh ghi nhận quá trình xóa Redis đang diễn ra. [Ảnh dọn tài nguyên](../../evidence/week-2/sv1/post-test/01_cleanup_and_iam_routes.jpg)
+
+Hai bộ đếm xấp xỉ của SQS đều bằng 0 khi SV1 kiểm tra, gồm số message có thể nhận và số message đang xử lý. Kết quả đối soát từng đơn, vé và số tồn vẫn cần dữ liệu DynamoDB đầy đủ. [Ảnh đối chiếu SQS](../../evidence/week-2/sv1/post-test/02_sqs_after_postman.jpg)
+
 ## Việc chuyển sang tuần 3
 
 - Chạy TC04 và TC05 với lỗi có kiểm soát, lưu CloudWatch Logs, trạng thái đơn, tồn kho và bằng chứng message vào FIFO DLQ.
 - Đối chiếu dữ liệu sau các ca API với Orders, Tickets và Events theo `orderId`. Chuẩn bị script tải và theo dõi số request bị giới hạn trước khi chạy bài tải 500 request TC09.
-
-Nhóm xác nhận đã dọn tài nguyên sau phiên Postman cuối. Ảnh xóa Redis ngày 14/12 ghi lại phiên SV1. Hồ sơ chưa có ảnh chụp cấu hình quyền truy cập của stage sau phiên cuối.
 
 ## Khai báo sử dụng AI
 
