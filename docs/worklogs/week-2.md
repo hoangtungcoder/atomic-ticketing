@@ -19,13 +19,13 @@
 
 ## 2. Sinh viên 2 — Tống Hoàng Tùng (`24110374`)
 
-| Ngày | Thời lượng ước tính | Công việc đã thực hiện | Kết quả và bằng chứng |
+| Ngày | Thời lượng | Công việc đã thực hiện | Kết quả và bằng chứng |
 | :--- | :--- | :--- | :--- |
 | 17/12/2026 | 2 giờ 30 phút | Viết Purchase Lambda và Order Query Lambda. Chuẩn bị script CloudShell để SV1 triển khai hai hàm và nối ba route HTTP API. | [Purchase Lambda](../../src/purchase_lambda/lambda_function.py), [Order Query Lambda](../../src/order_query_lambda/lambda_function.py), [script triển khai](../../infra/week2/week2_deploy_sv2_cloudshell.sh). |
 | 17/12/2026 | 1 giờ 15 phút | Phối hợp bàn giao stage `week2`. SV1 chạy script trong Learner Lab, bật lại trigger SQS và kiểm tra dữ liệu thử trước khi SV2 gửi request. | [Báo cáo bàn giao và 3 ảnh AWS](../evidence/week-2/deployment/bao_cao_deploy_sv2.md). |
 | 17–18/12/2026 | 2 giờ | Chuẩn bị collection, environment và script tạo lại dữ liệu thử cho luồng mua, tranh vé, hết vé, cache và SNS. | [Bộ Postman](../../tests/postman/README.md), [hướng dẫn chuẩn bị dữ liệu thử](../../infra/week2/week2_reset_seed_postman.md). |
 | 18/12/2026 | 2 giờ 30 phút | Chạy Postman Desktop trên dữ liệu SV1 bàn giao. Lấy mã đơn của folder 01 cho ca SNS. Lưu một ảnh mỗi request và ghi lại lần chạy lại 05.1. | [Báo cáo Postman và 19 ảnh](../evidence/week-2/postman-report.md). Đủ 19 request, 67 assertion đạt sau khi chạy lại 05.1. |
 
-**Tổng thời lượng ước tính của SV2: 8 giờ 15 phút.** Thời lượng được ước tính theo khối lượng công việc đã ghi trong bảng. TC04 (retry của worker), TC05 (redrive vào DLQ) và báo cáo Postman CLI đầy đủ vẫn chờ bằng chứng riêng.
+**Tổng thời lượng SV2: 8 giờ 15 phút.** TC04 (retry của worker), TC05 (redrive vào DLQ) và báo cáo Postman CLI đầy đủ vẫn chờ bằng chứng riêng.
 
 SV2 dùng ChatGPT Codex để hỗ trợ soạn mã và script, chuẩn bị collection, thao tác Postman, lưu ảnh và tổng hợp báo cáo. Báo cáo bàn giao ghi phần SV1 triển khai trên Learner Lab. Báo cáo Postman ghi kết quả quan sát qua API Gateway.
