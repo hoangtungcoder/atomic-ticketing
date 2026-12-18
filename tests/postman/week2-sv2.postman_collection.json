@@ -1,0 +1,1193 @@
+{
+  "info": {
+    "name": "Atomic Ticketing - Week 2 SV2",
+    "description": "Chạy từng folder với dữ liệu thử của Learner Lab. Mặc định No Auth để dùng stage --public.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "noauth"
+  },
+  "item": [
+    {
+      "name": "01 - Luong mua va gui lai",
+      "description": "Chạy thư mục này trước. Dùng một vé AVAILABLE trong sự kiện thử. Bao gồm TC02, TC03 và kiểm tra số tồn giảm đúng một lần sau khi cache làm mới.",
+      "item": [
+        {
+          "name": "01.1 - Tra ton truoc khi mua",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const base = (pm.environment.get(\"baseUrl\") || \"\").trim();",
+                  "const fixture = (pm.environment.get(\"eventId\") || \"\").trim();",
+                  "const ticket = (pm.environment.get(\"ticketId\") || \"\").trim();",
+                  "if (!base || !fixture || !ticket) {",
+                  "    pm.execution.setNextRequest(null);",
+                  "    throw new Error(\"Set baseUrl, eventId, and ticketId in the environment\");",
+                  "}",
+                  "pm.collectionVariables.set(\"buyerId\", \"sv2-\" + pm.variables.replaceIn(\"{{$guid}}\"));",
+                  "pm.collectionVariables.set(\"idempotencyKey\", \"purchase-\" + pm.variables.replaceIn(\"{{$guid}}\"));",
+                  "pm.collectionVariables.unset(\"orderId\");",
+                  "pm.collectionVariables.set(\"pollCount\", 0);"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const data = pm.response.json();",
+                  "pm.test(\"HTTP 200 - availability\", () => pm.response.to.have.status(200));",
+                  "if (pm.response.code !== 200) {",
+                  "    pm.execution.setNextRequest(null);",
+                  "    throw new Error(\"Unexpected HTTP status: \" + pm.response.code);",
+                  "}",
+                  "pm.test(\"Fixture must have available inventory\", () => pm.expect(Number.isInteger(data.remaining) && data.remaining > 0).to.be.true);",
+                  "pm.test(\"asOf is a timestamp\", () => pm.expect(Number.isNaN(Date.parse(data.asOf))).to.be.false);",
+                  "if (!(Number.isInteger(data.remaining) && data.remaining > 0)) {",
+                  "    pm.execution.setNextRequest(null);",
+                  "    throw new Error(\"Fixture must have available inventory\");",
+                  "}",
+                  "pm.collectionVariables.set(\"remainingBefore\", data.remaining);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/events/{{eventId}}/availability",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "events",
+                "{{eventId}}",
+                "availability"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "01.2 - Su kien khong ton tai",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.variables.set(\"missingId\", \"missing-\" + pm.variables.replaceIn(\"{{$guid}}\"));"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const data = pm.response.json();",
+                  "pm.test(\"Unknown event returns 404\", () => pm.response.to.have.status(404));",
+                  "if (pm.response.code !== 404) {",
+                  "    pm.execution.setNextRequest(null);",
+                  "    throw new Error(\"Unexpected HTTP status: \" + pm.response.code);",
+                  "}",
+                  "pm.test(\"EVENT_NOT_FOUND\", () => pm.expect(data.error).to.eql(\"EVENT_NOT_FOUND\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/events/{{missingId}}/availability",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "events",
+                "{{missingId}}",
+                "availability"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "01.3 - Don khong ton tai",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.variables.set(\"missingId\", \"missing-\" + pm.variables.replaceIn(\"{{$guid}}\"));"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const data = pm.response.json();",
+                  "pm.test(\"Unknown order returns 404\", () => pm.response.to.have.status(404));",
+                  "if (pm.response.code !== 404) {",
+                  "    pm.execution.setNextRequest(null);",
+                  "    throw new Error(\"Unexpected HTTP status: \" + pm.response.code);",
+                  "}",
+                  "pm.test(\"ORDER_NOT_FOUND\", () => pm.expect(data.error).to.eql(\"ORDER_NOT_FOUND\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/purchases/{{missingId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "purchases",
+                "{{missingId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "01.4 - Thieu Idempotency-Key",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const data = pm.response.json();",
+                  "pm.test(\"Missing key returns 400\", () => pm.response.to.have.status(400));",
+                  "if (pm.response.code !== 400) {",
+                  "    pm.execution.setNextRequest(null);",
+                  "    throw new Error(\"Unexpected HTTP status: \" + pm.response.code);",
+                  "}",
+                  "pm.test(\"INVALID_REQUEST\", () => pm.expect(data.error).to.eql(\"INVALID_REQUEST\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/purchases",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "purchases"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"eventId\": \"{{eventId}}\",\n  \"ticketId\": \"{{ticketId}}\",\n  \"buyerId\": \"{{buyerId}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "01.5 - Gui don mua",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const data = pm.response.json();",
+                  "pm.test(\"HTTP 202 - accepted by SQS\", () => pm.response.to.have.status(202));",
+                  "if (pm.response.code !== 202) {",
+                  "    pm.execution.setNextRequest(null);",
+                  "    throw new Error(\"Unexpected HTTP status: \" + pm.response.code);",
+                  "}",
+                  "pm.test(\"Order is PENDING and has an ID\", () => {",
+                  "    pm.expect(data.status).to.eql(\"PENDING\");",
+                  "    pm.expect(data.orderId).to.be.a(\"string\").and.not.be.empty;",
+                  "});",
+                  "if (data.status !== \"PENDING\" || typeof data.orderId !== \"string\" || !data.orderId) {",
+                  "    pm.execution.setNextRequest(null);",
+                  "    throw new Error(\"Purchase did not return a usable PENDING order\");",
+                  "}",
+                  "pm.collectionVariables.set(\"orderId\", data.orderId);",
+                  "pm.collectionVariables.set(\"pollCount\", 0);",
+                  "console.log(\"orderId:\", data.orderId);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{idempotencyKey}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/purchases",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "purchases"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"eventId\": \"{{eventId}}\",\n  \"ticketId\": \"{{ticketId}}\",\n  \"buyerId\": \"{{buyerId}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "01.6 - Cho don CONFIRMED",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (Number(pm.collectionVariables.get(\"pollCount\") || 0) > 0) {",
+                  "    setTimeout(() => {}, 1100);",
+                  "}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const data = pm.response.json();",
+                  "pm.test(\"HTTP 200 - query order\", () => pm.response.to.have.status(200));",
+                  "if (pm.response.code !== 200) {",
+                  "    pm.execution.setNextRequest(null);",
+                  "    throw new Error(\"Unexpected HTTP status: \" + pm.response.code);",
+                  "}",
+                  "pm.test(\"Order ID matches\", () => pm.expect(data.orderId).to.eql(pm.collectionVariables.get(\"orderId\")));",
+                  "const count = Number(pm.collectionVariables.get(\"pollCount\") || 0) + 1;",
+                  "pm.collectionVariables.set(\"pollCount\", count);",
+                  "if (data.status === \"PENDING\" && count < 20) {",
+                  "    pm.execution.setNextRequest(pm.info.requestName);",
+                  "} else {",
+                  "    pm.test(\"Order reaches \" + \"CONFIRMED\", () => pm.expect(data.status).to.eql(\"CONFIRMED\"));",
+                  "    if (data.status !== \"CONFIRMED\") {",
+                  "        pm.execution.setNextRequest(null);",
+                  "        throw new Error(\"Unexpected final state: \" + data.status);",
+                  "    }",
+                  "    console.log(\"Final order:\", data.orderId, data.status, data.notificationStatus);",
+                  "    ",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/purchases/{{orderId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "purchases",
+                "{{orderId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "01.7 - TC02 Gui lai cung key va payload",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const data = pm.response.json();",
+                  "pm.test(\"Finalized replay returns 200\", () => pm.response.to.have.status(200));",
+                  "if (pm.response.code !== 200) {",
+                  "    pm.execution.setNextRequest(null);",
+                  "    throw new Error(\"Unexpected HTTP status: \" + pm.response.code);",
+                  "}",
+                  "pm.test(\"Order ID matches\", () => pm.expect(data.orderId).to.eql(pm.collectionVariables.get(\"orderId\")));",
+                  "pm.test(\"Order remains CONFIRMED\", () => pm.expect(data.status).to.eql(\"CONFIRMED\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{idempotencyKey}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/purchases",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "purchases"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"eventId\": \"{{eventId}}\",\n  \"ticketId\": \"{{ticketId}}\",\n  \"buyerId\": \"{{buyerId}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "01.8 - TC03 Giu key doi ticketId",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.variables.set(\"changedTicketId\", pm.environment.get(\"ticketId\") + \"-other\");"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const data = pm.response.json();",
+                  "pm.test(\"Changed payload returns 409\", () => pm.response.to.have.status(409));",
+                  "if (pm.response.code !== 409) {",
+                  "    pm.execution.setNextRequest(null);",
+                  "    throw new Error(\"Unexpected HTTP status: \" + pm.response.code);",
+                  "}",
+                  "pm.test(\"IDEMPOTENCY_KEY_REUSED\", () => pm.expect(data.error).to.eql(\"IDEMPOTENCY_KEY_REUSED\"));",
+                  "pm.collectionVariables.set(\"pollCount\", 0);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{idempotencyKey}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/purchases",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "purchases"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"eventId\": \"{{eventId}}\",\n  \"ticketId\": \"{{changedTicketId}}\",\n  \"buyerId\": \"{{buyerId}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "01.9 - Doi chieu ton sau khi mua",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (Number(pm.collectionVariables.get(\"pollCount\") || 0) > 0) {",
+                  "    setTimeout(() => {}, 1100);",
+                  "}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const data = pm.response.json();",
+                  "pm.test(\"HTTP 200 - availability after purchase\", () => pm.response.to.have.status(200));",
+                  "if (pm.response.code !== 200) {",
+                  "    pm.execution.setNextRequest(null);",
+                  "    throw new Error(\"Unexpected HTTP status: \" + pm.response.code);",
+                  "}",
+                  "const expected = Number(pm.collectionVariables.get(\"remainingBefore\")) - 1;",
+                  "const count = Number(pm.collectionVariables.get(\"pollCount\") || 0) + 1;",
+                  "pm.collectionVariables.set(\"pollCount\", count);",
+                  "if (data.remaining !== expected && count < 20) {",
+                  "    pm.execution.setNextRequest(pm.info.requestName);",
+                  "} else {",
+                  "    pm.test(\"Remaining decreases exactly once\", () => pm.expect(data.remaining).to.eql(expected));",
+                  "    console.log(\"remaining before and after:\", expected + 1, data.remaining);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/events/{{eventId}}/availability",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "events",
+                "{{eventId}}",
+                "availability"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "02 - TC01 Tranh cung mot ve",
+      "description": "Cần sự kiện riêng còn đúng một vé AVAILABLE. Hai POST chạy gần đồng thời từ script của request đầu tiên. Dùng public hoặc localhost.",
+      "item": [
+        {
+          "name": "02.1 - Xac nhan ton va gui hai don",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const base = (pm.environment.get(\"baseUrl\") || \"\").trim();",
+                  "const fixture = (pm.environment.get(\"raceEventId\") || \"\").trim();",
+                  "const ticket = (pm.environment.get(\"raceTicketId\") || \"\").trim();",
+                  "if (!base || !fixture || !ticket) {",
+                  "    pm.execution.setNextRequest(null);",
+                  "    throw new Error(\"Set baseUrl, raceEventId, and raceTicketId in the environment\");",
+                  "}",
+                  "pm.collectionVariables.set(\"buyerId\", \"sv2-\" + pm.variables.replaceIn(\"{{$guid}}\"));",
+                  "pm.collectionVariables.set(\"idempotencyKey\", \"purchase-\" + pm.variables.replaceIn(\"{{$guid}}\"));",
+                  "pm.collectionVariables.unset(\"orderId\");",
+                  "pm.collectionVariables.set(\"pollCount\", 0);"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const data = pm.response.json();",
+                  "pm.test(\"HTTP 200 - availability\", () => pm.response.to.have.status(200));",
+                  "if (pm.response.code !== 200) {",
+                  "    pm.execution.setNextRequest(null);",
+                  "    throw new Error(\"Unexpected HTTP status: \" + pm.response.code);",
+                  "}",
+                  "pm.test(\"Race fixture must have exactly one available ticket\", () => pm.expect(data.remaining === 1).to.be.true);",
+                  "pm.test(\"asOf is a timestamp\", () => pm.expect(Number.isNaN(Date.parse(data.asOf))).to.be.false);",
+                  "if (!(data.remaining === 1)) {",
+                  "    pm.execution.setNextRequest(null);",
+                  "    throw new Error(\"Race fixture must have exactly one available ticket\");",
+                  "}",
+                  "pm.collectionVariables.set(\"remainingBefore\", data.remaining);",
+                  "const sendPurchase = (buyer) => new Promise((resolve, reject) => {",
+                  "    pm.sendRequest({",
+                  "        url: pm.environment.get(\"baseUrl\").replace(/\\/$/, \"\") + \"/purchases\",",
+                  "        method: \"POST\",",
+                  "        header: {\"Content-Type\": \"application/json\", \"Idempotency-Key\": \"race-\" + buyer},",
+                  "        body: {mode: \"raw\", raw: JSON.stringify({",
+                  "            eventId: pm.environment.get(\"raceEventId\"),",
+                  "            ticketId: pm.environment.get(\"raceTicketId\"),",
+                  "            buyerId: buyer",
+                  "        })}",
+                  "    }, (error, response) => {",
+                  "        if (error) return reject(error);",
+                  "        try {",
+                  "            pm.expect(response.code).to.eql(202);",
+                  "            const order = response.json();",
+                  "            pm.expect(order.status).to.eql(\"PENDING\");",
+                  "            pm.expect(order.orderId).to.be.a(\"string\").and.not.be.empty;",
+                  "            resolve(order.orderId);",
+                  "        } catch (err) { reject(err); }",
+                  "    });",
+                  "});",
+                  "const a = \"race-a-\" + pm.variables.replaceIn(\"{{$guid}}\");",
+                  "const b = \"race-b-\" + pm.variables.replaceIn(\"{{$guid}}\");",
+                  "await Promise.all([sendPurchase(a), sendPurchase(b)]).then(ids => {",
+                  "    pm.test(\"Both POSTs accepted with distinct IDs\", () => pm.expect(ids[0]).not.to.eql(ids[1]));",
+                  "    pm.collectionVariables.set(\"raceSecondId\", ids[1]);",
+                  "    pm.collectionVariables.set(\"orderId\", ids[0]);",
+                  "    pm.collectionVariables.unset(\"raceFirstStatus\");",
+                  "    console.log(\"Race order IDs:\", ids);",
+                  "}).catch(error => {",
+                  "    pm.test(\"Both purchases are accepted\", () => { throw error; });",
+                  "    pm.execution.setNextRequest(null);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/events/{{raceEventId}}/availability",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "events",
+                "{{raceEventId}}",
+                "availability"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "02.2 - Cho trang thai hai don",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (Number(pm.collectionVariables.get(\"pollCount\") || 0) > 0) {",
+                  "    setTimeout(() => {}, 1100);",
+                  "}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const data = pm.response.json();",
+                  "pm.test(\"HTTP 200 - query race order\", () => pm.response.to.have.status(200));",
+                  "if (pm.response.code !== 200) {",
+                  "    pm.execution.setNextRequest(null);",
+                  "    throw new Error(\"Unexpected HTTP status: \" + pm.response.code);",
+                  "}",
+                  "pm.test(\"Order ID matches\", () => pm.expect(data.orderId).to.eql(pm.collectionVariables.get(\"orderId\")));",
+                  "const count = Number(pm.collectionVariables.get(\"pollCount\") || 0) + 1;",
+                  "pm.collectionVariables.set(\"pollCount\", count);",
+                  "if (data.status === \"PENDING\" && count < 20) {",
+                  "    pm.execution.setNextRequest(pm.info.requestName);",
+                  "} else if (![\"CONFIRMED\", \"TICKET_TAKEN\"].includes(data.status)) {",
+                  "    pm.test(\"Race order reaches a valid final state\", () => pm.expect([\"CONFIRMED\", \"TICKET_TAKEN\"]).to.include(data.status));",
+                  "    pm.execution.setNextRequest(null);",
+                  "} else if (!pm.collectionVariables.get(\"raceFirstStatus\")) {",
+                  "    pm.collectionVariables.set(\"raceFirstStatus\", data.status);",
+                  "    pm.collectionVariables.set(\"orderId\", pm.collectionVariables.get(\"raceSecondId\"));",
+                  "    pm.collectionVariables.set(\"pollCount\", 0);",
+                  "    pm.execution.setNextRequest(pm.info.requestName);",
+                  "} else {",
+                  "    const statuses = [pm.collectionVariables.get(\"raceFirstStatus\"), data.status].sort();",
+                  "    pm.test(\"One CONFIRMED and one TICKET_TAKEN\", () => pm.expect(statuses).to.eql([\"CONFIRMED\", \"TICKET_TAKEN\"]));",
+                  "    console.log(\"Race final states:\", statuses);",
+                  "    pm.collectionVariables.set(\"pollCount\", 0);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/purchases/{{orderId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "purchases",
+                "{{orderId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "02.3 - Doi chieu ton sau tranh ve",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (Number(pm.collectionVariables.get(\"pollCount\") || 0) > 0) {",
+                  "    setTimeout(() => {}, 1100);",
+                  "}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const data = pm.response.json();",
+                  "pm.test(\"HTTP 200 - availability after race\", () => pm.response.to.have.status(200));",
+                  "if (pm.response.code !== 200) {",
+                  "    pm.execution.setNextRequest(null);",
+                  "    throw new Error(\"Unexpected HTTP status: \" + pm.response.code);",
+                  "}",
+                  "const count = Number(pm.collectionVariables.get(\"pollCount\") || 0) + 1;",
+                  "pm.collectionVariables.set(\"pollCount\", count);",
+                  "if (data.remaining !== 0 && count < 20) {",
+                  "    pm.execution.setNextRequest(pm.info.requestName);",
+                  "} else {",
+                  "    pm.test(\"Remaining is zero\", () => pm.expect(data.remaining).to.eql(0));",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/events/{{raceEventId}}/availability",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "events",
+                "{{raceEventId}}",
+                "availability"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "03 - TC06 Het ve",
+      "description": "Cần sự kiện riêng remaining=0 và vé còn AVAILABLE theo kế hoạch test.",
+      "item": [
+        {
+          "name": "03.1 - Xac nhan su kien het ve",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const base = (pm.environment.get(\"baseUrl\") || \"\").trim();",
+                  "const fixture = (pm.environment.get(\"soldOutEventId\") || \"\").trim();",
+                  "const ticket = (pm.environment.get(\"soldOutTicketId\") || \"\").trim();",
+                  "if (!base || !fixture || !ticket) {",
+                  "    pm.execution.setNextRequest(null);",
+                  "    throw new Error(\"Set baseUrl, soldOutEventId, and soldOutTicketId in the environment\");",
+                  "}",
+                  "pm.collectionVariables.set(\"buyerId\", \"sv2-\" + pm.variables.replaceIn(\"{{$guid}}\"));",
+                  "pm.collectionVariables.set(\"idempotencyKey\", \"purchase-\" + pm.variables.replaceIn(\"{{$guid}}\"));",
+                  "pm.collectionVariables.unset(\"orderId\");",
+                  "pm.collectionVariables.set(\"pollCount\", 0);"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const data = pm.response.json();",
+                  "pm.test(\"HTTP 200 - availability\", () => pm.response.to.have.status(200));",
+                  "if (pm.response.code !== 200) {",
+                  "    pm.execution.setNextRequest(null);",
+                  "    throw new Error(\"Unexpected HTTP status: \" + pm.response.code);",
+                  "}",
+                  "pm.test(\"Sold-out fixture must have remaining=0\", () => pm.expect(data.remaining === 0).to.be.true);",
+                  "pm.test(\"asOf is a timestamp\", () => pm.expect(Number.isNaN(Date.parse(data.asOf))).to.be.false);",
+                  "if (!(data.remaining === 0)) {",
+                  "    pm.execution.setNextRequest(null);",
+                  "    throw new Error(\"Sold-out fixture must have remaining=0\");",
+                  "}",
+                  "pm.collectionVariables.set(\"remainingBefore\", data.remaining);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/events/{{soldOutEventId}}/availability",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "events",
+                "{{soldOutEventId}}",
+                "availability"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "03.2 - Gui don vao su kien het ve",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const data = pm.response.json();",
+                  "pm.test(\"HTTP 202 - accepted by SQS\", () => pm.response.to.have.status(202));",
+                  "if (pm.response.code !== 202) {",
+                  "    pm.execution.setNextRequest(null);",
+                  "    throw new Error(\"Unexpected HTTP status: \" + pm.response.code);",
+                  "}",
+                  "pm.test(\"Order is PENDING and has an ID\", () => {",
+                  "    pm.expect(data.status).to.eql(\"PENDING\");",
+                  "    pm.expect(data.orderId).to.be.a(\"string\").and.not.be.empty;",
+                  "});",
+                  "if (data.status !== \"PENDING\" || typeof data.orderId !== \"string\" || !data.orderId) {",
+                  "    pm.execution.setNextRequest(null);",
+                  "    throw new Error(\"Purchase did not return a usable PENDING order\");",
+                  "}",
+                  "pm.collectionVariables.set(\"orderId\", data.orderId);",
+                  "pm.collectionVariables.set(\"pollCount\", 0);",
+                  "console.log(\"orderId:\", data.orderId);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{idempotencyKey}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/purchases",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "purchases"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"eventId\": \"{{soldOutEventId}}\",\n  \"ticketId\": \"{{soldOutTicketId}}\",\n  \"buyerId\": \"{{buyerId}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "03.3 - Cho don SOLD_OUT",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (Number(pm.collectionVariables.get(\"pollCount\") || 0) > 0) {",
+                  "    setTimeout(() => {}, 1100);",
+                  "}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const data = pm.response.json();",
+                  "pm.test(\"HTTP 200 - query order\", () => pm.response.to.have.status(200));",
+                  "if (pm.response.code !== 200) {",
+                  "    pm.execution.setNextRequest(null);",
+                  "    throw new Error(\"Unexpected HTTP status: \" + pm.response.code);",
+                  "}",
+                  "pm.test(\"Order ID matches\", () => pm.expect(data.orderId).to.eql(pm.collectionVariables.get(\"orderId\")));",
+                  "const count = Number(pm.collectionVariables.get(\"pollCount\") || 0) + 1;",
+                  "pm.collectionVariables.set(\"pollCount\", count);",
+                  "if (data.status === \"PENDING\" && count < 20) {",
+                  "    pm.execution.setNextRequest(pm.info.requestName);",
+                  "} else {",
+                  "    pm.test(\"Order reaches \" + \"SOLD_OUT\", () => pm.expect(data.status).to.eql(\"SOLD_OUT\"));",
+                  "    if (data.status !== \"SOLD_OUT\") {",
+                  "        pm.execution.setNextRequest(null);",
+                  "        throw new Error(\"Unexpected final state: \" + data.status);",
+                  "    }",
+                  "    console.log(\"Final order:\", data.orderId, data.status, data.notificationStatus);",
+                  "    ",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/purchases/{{orderId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "purchases",
+                "{{orderId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "03.4 - Ton van bang khong",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const data = pm.response.json();",
+                  "pm.test(\"HTTP 200 - sold-out availability\", () => pm.response.to.have.status(200));",
+                  "if (pm.response.code !== 200) {",
+                  "    pm.execution.setNextRequest(null);",
+                  "    throw new Error(\"Unexpected HTTP status: \" + pm.response.code);",
+                  "}",
+                  "pm.test(\"Remaining still zero\", () => pm.expect(data.remaining).to.eql(0));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/events/{{soldOutEventId}}/availability",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "events",
+                "{{soldOutEventId}}",
+                "availability"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "04 - TC07 Nguon du lieu cache",
+      "description": "Chọn cacheMode=redis hoặc fallback. Với redis, dùng sự kiện chưa được đọc hoặc chờ hết TTL trước khi chạy.",
+      "item": [
+        {
+          "name": "04.1 - Doc tu DynamoDB",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const data = pm.response.json();",
+                  "pm.test(\"HTTP 200 - availability\", () => pm.response.to.have.status(200));",
+                  "if (pm.response.code !== 200) {",
+                  "    pm.execution.setNextRequest(null);",
+                  "    throw new Error(\"Unexpected HTTP status: \" + pm.response.code);",
+                  "}",
+                  "const mode = pm.environment.get(\"cacheMode\");",
+                  "pm.test(\"Configured mode is redis or fallback\", () => pm.expect([\"redis\", \"fallback\"]).to.include(mode));",
+                  "const expected = mode === \"redis\" ? \"dynamodb_miss\" : \"dynamodb_fallback\";",
+                  "pm.test(\"Expected DynamoDB source: \" + expected, () => pm.expect(data.source).to.eql(expected));",
+                  "pm.test(\"Availability has remaining and asOf\", () => {",
+                  "    pm.expect(data.remaining).to.be.a(\"number\");",
+                  "    pm.expect(Number.isNaN(Date.parse(data.asOf))).to.be.false;",
+                  "});",
+                  "pm.collectionVariables.set(\"cacheRemaining\", data.remaining);",
+                  "if (mode !== \"redis\" || data.source !== expected) pm.execution.setNextRequest(null);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/events/{{cacheEventId}}/availability",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "events",
+                "{{cacheEventId}}",
+                "availability"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "04.2 - Doc tu Redis trong TTL",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const data = pm.response.json();",
+                  "pm.test(\"HTTP 200 - availability from cache\", () => pm.response.to.have.status(200));",
+                  "if (pm.response.code !== 200) {",
+                  "    pm.execution.setNextRequest(null);",
+                  "    throw new Error(\"Unexpected HTTP status: \" + pm.response.code);",
+                  "}",
+                  "pm.test(\"Cache hit serves the same inventory\", () => {",
+                  "    pm.expect(data.source).to.eql(\"cache_hit\");",
+                  "    pm.expect(data.remaining).to.eql(pm.collectionVariables.get(\"cacheRemaining\"));",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/events/{{cacheEventId}}/availability",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "events",
+                "{{cacheEventId}}",
+                "availability"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "05 - TC08 Trang thai SNS",
+      "description": "Dùng snsOrderId của một đơn demo đã được tạo qua POST. Email thực nhận cần đối chiếu riêng.",
+      "item": [
+        {
+          "name": "05.1 - Cho SNS ghi trang thai SENT",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (Number(pm.collectionVariables.get(\"pollCount\") || 0) > 0) {",
+                  "    setTimeout(() => {}, 1100);",
+                  "}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const data = pm.response.json();",
+                  "pm.test(\"HTTP 200 - query SNS demo order\", () => pm.response.to.have.status(200));",
+                  "if (pm.response.code !== 200) {",
+                  "    pm.execution.setNextRequest(null);",
+                  "    throw new Error(\"Unexpected HTTP status: \" + pm.response.code);",
+                  "}",
+                  "pm.test(\"Correct order ID\", () => pm.expect(data.orderId).to.eql(pm.environment.get(\"snsOrderId\")));",
+                  "const count = Number(pm.collectionVariables.get(\"pollCount\") || 0) + 1;",
+                  "pm.collectionVariables.set(\"pollCount\", count);",
+                  "const waiting = data.status === \"PENDING\" || (data.status === \"CONFIRMED\" && [\"PENDING\", \"SENDING\"].includes(data.notificationStatus));",
+                  "if (waiting && count < 20) {",
+                  "    pm.execution.setNextRequest(pm.info.requestName);",
+                  "} else {",
+                  "    pm.test(\"Order is CONFIRMED and SNS reports SENT\", () => {",
+                  "        pm.expect(data.status).to.eql(\"CONFIRMED\");",
+                  "        pm.expect(data.notificationStatus).to.eql(\"SENT\");",
+                  "    });",
+                  "    console.log(\"Email evidence must be matched to orderId:\", data.orderId);",
+                  "    pm.collectionVariables.set(\"pollCount\", 0);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/purchases/{{snsOrderId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "purchases",
+                "{{snsOrderId}}"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}

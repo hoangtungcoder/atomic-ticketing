@@ -1,7 +1,13 @@
-# Bằng chứng hình ảnh Tuần 2 — SV1 (`24110178`)
+# Bằng chứng tuần 2
+
+- [Bàn giao triển khai phần SV2](deployment/bao_cao_deploy_sv2.md) có 3 ảnh về các route API Gateway, triển khai CloudShell và trạng thái DynamoDB/SQS trước khi chạy test.
+- [Kết quả Postman của SV2](postman-report.md) có 19 ảnh, mỗi ảnh tương ứng một request.
+- [Worklog tuần 2 của nhóm](../../worklogs/week-2.md) ghi công việc của cả hai sinh viên.
+
+## Bằng chứng SV1 (`24110178`)
 
 **Account ID**: `764619658840` | **Region**: `us-east-1` | **Ngày thực hiện**: `14/12/2026`  
-Toàn bộ **8 ảnh PNG** lưu trực tiếp trong thư mục `evidence/` (không đính kèm file Word `.docx`).
+Tám ảnh SV1 dưới đây ghi lại quá trình triển khai và kiểm thử thành phần.
 
 | File ảnh | Mốc UTC | Nội dung minh chứng |
 | :--- | :---: | :--- |
