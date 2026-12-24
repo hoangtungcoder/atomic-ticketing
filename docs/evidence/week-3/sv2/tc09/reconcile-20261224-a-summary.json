@@ -1,0 +1,59 @@
+{
+  "note": "Exact verbatim metadata, summary, and event extracted from CloudShell ~/tc09_a/reconcile-20261224-a.json (2048 lines) captured at 2026-12-24T07:57:00.315874+00:00 before Vocareum deactivated the Learner Lab account at 2026-12-24T08:30:27Z (00:30:27-08:00). Per-item tickets[100] and orders[112] arrays omitted here; all 4 DynamoDB invariants and all loadComparison error arrays were verified empty/PASS in CloudShell screenshot w3_08_tc09_run_a_reconcile.png.",
+  "accountId": "764619658840",
+  "region": "us-east-1",
+  "eventId": "show-tc09-20261224-a",
+  "capturedAt": "2026-12-24T07:57:00.315874+00:00",
+  "runId": "20261224-a",
+  "mode": "after",
+  "sqsDlqAfterRunA": {
+    "capturedAt": "2026-12-24T07:56:57Z",
+    "ticketing-purchase.fifo": {
+      "ApproximateNumberOfMessages": 0,
+      "ApproximateNumberOfMessagesNotVisible": 0
+    },
+    "ticketing-purchase-dlq.fifo": {
+      "ApproximateNumberOfMessages": 1,
+      "ApproximateNumberOfMessagesNotVisible": 0,
+      "note": "Existing TC05 controlled persistent-failure message (f22ec39a-bf08-4d7d-a4cc-aa77a86cfca3) from morning session; 0 new DLQ messages from Run A."
+    }
+  },
+  "summary": {
+    "initial": 100,
+    "remaining": 26,
+    "sold": 74,
+    "confirmed": 74,
+    "orderStatuses": {
+      "TICKET_TAKEN": 38,
+      "CONFIRMED": 74
+    },
+    "duplicateConfirmedTicketIds": [],
+    "problems": [],
+    "loadComparison": {
+      "http202": 112,
+      "invalidAcceptedResponses": [],
+      "unmatchedAcceptedOrderIds": [],
+      "unexpectedOrderIds": [],
+      "buyersWithMultipleOrders": [],
+      "ordersWithoutHttp202": [],
+      "unsettledOrderIds": []
+    },
+    "fullTc09Pass": false
+  },
+  "event": {
+    "initial": 100,
+    "updatedAt": "2026-12-24T07:49:12.716740+00:00",
+    "remaining": 26,
+    "name": "TC09 Load Test show-tc09-20261224-a",
+    "eventId": "show-tc09-20261224-a",
+    "status": "OPEN"
+  },
+  "sv1Week3ReconcileChecks": {
+    "capturedAt": "2026-12-24T07:56:59.881190+00:00",
+    "invariant1_soldEqualsConfirmed": "PASS",
+    "invariant2_distinctTicketIdEqualsConfirmed": "PASS",
+    "invariant3_initialEqualsRemainingPlusSold": "PASS",
+    "invariant4_ticketsOrderIdEqualsOrders": "PASS (mismatches=0)",
+    "overall": "PASS - ALL 4 INVARIANTS VERIFIED - ZERO OVERSELLING"
+  }
+}
