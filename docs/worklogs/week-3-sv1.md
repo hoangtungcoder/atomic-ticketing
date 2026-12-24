@@ -1,0 +1,9 @@
+# Worklog Tuần 3 (Phần SV1) — Bùi Nguyễn Nhật Duy (`24110178`)
+
+| Ngày / Buổi | Thời lượng | Công việc đã thực hiện | Commit / Bằng chứng |
+| :--- | :---: | :--- | :--- |
+| `23/12/2026` (Chiều) | 2.0 giờ | Rà soát phản hồi GVHD sau Tuần 2, gửi email thống nhất kế hoạch phối hợp Tuần 3 với SV2 (`24110374`); thiết kế và kiểm tra cú pháp bộ script CloudWatch, CloudFormation IaC, TC04/TC05, đối soát 3 bảng DynamoDB và kịch bản chuẩn bị TC09. | Email phối hợp SV2 + bộ script chuẩn bị Tuần 3. |
+| `24/12/2026` (Sáng — Phiên 1) | 3.5 giờ | Triển khai thực tế trên AWS Learner Lab `764619658840` (`us-east-1`): dựng CloudWatch Dashboard `HighLoadTicketing-Dashboard` + 3 Alarms Free Tier; kiểm chứng `cloudformation validate-template`; cập nhật `ticketing-ticket-worker` & bật lại SQS FIFO trigger; chạy **PASS TC04** (`show-tc04-b73b68`) & **PASS TC05** (`show-tc05-e51704`, `DLQ MessageId=f22ec39a-bf08-4d7d-a4cc-aa77a86cfca3`); đối soát 3 bảng DynamoDB 4/4 bất biến; kiểm tra bảo mật `AWS_IAM` & Cost Explorer (`~$0.049`, 0 tài nguyên tính phí). | Commit #1 (`24/12`, nhánh `week3/sv1-monitoring-dlq`) + 6 ảnh PNG [`w3_01` → `w3_06`](../evidence/week-3/sv1/README.md). |
+| `24/12/2026` (Chiều/Tối — Phiên 2, dự kiến) | 2.0 giờ | Phối hợp SV2 chạy bài tải **TC09 (500 concurrent requests / 100 vé)** bằng `week3_prepare_tc09.sh`, chạy đối soát 3 bảng theo `orderId`, chụp CloudWatch Dashboard sau bài tải, khóa lại 3 route API Gateway về `AWS_IAM` và kiểm tra Cost Explorer bằng `week3_post_tc09_lock_and_cost.sh`. | Commit #2 (`24/12`, cập nhật kết quả & ảnh TC09). |
+| `25/12/2026` (Sáng, dự kiến) | 1.0 giờ | Gộp báo cáo nhóm Tuần 3 + worklog chung với SV2, rà soát link GitHub và merge PR vào `main`, nộp báo cáo Markdown trực tiếp trên `projects-fit.hcmute.edu.vn` trước `15:00`. | Commit #3 / Merge PR (`25/12`). |
+| **Tổng dự kiến SV1** | **8.5 giờ** | *(Đã hoàn thành thực tế 5.5 giờ tính đến Commit #1 ngày `24/12`)* | |

@@ -1,7 +1,7 @@
 """
 Ticket Worker Lambda (Outside VPC — no NAT Gateway needed).
-Consumes SQS FIFO messages (BatchSize=1, ReportBatchItemFailures), executes atomic
-DynamoDB TransactWriteItems to guarantee zero overselling, and publishes SNS confirmation.
+Week 3 update: supports controlled TC04 (`simulateTransientError`: fails attempt 1,
+recovers on SQS retry attempt 2) and TC05 (`simulateError`: fails persistently until DLQ).
 """
 import json
 import os
@@ -33,7 +33,6 @@ def _now_iso() -> str:
 def _publish_confirmation(order_id: str, event_id: str, ticket_id: str, buyer_id: str) -> None:
     if not SNS_TOPIC_ARN:
         return
-    # Guard against duplicate SNS publish on retry
     try:
         orders_tbl.update_item(
             Key={"orderId": order_id},
@@ -69,7 +68,6 @@ def _publish_confirmation(order_id: str, event_id: str, ticket_id: str, buyer_id
             ExpressionAttributeValues={":sent": "SENT", ":ts": _now_iso()},
         )
     except Exception as exc:
-        # Order stays CONFIRMED even if notification fails (per purchase-flow.md)
         print(f"[SNS] Non-fatal publish error for orderId={order_id}: {exc}")
         orders_tbl.update_item(
             Key={"orderId": order_id},
@@ -97,17 +95,24 @@ def _mark_rejected(order_id: str, new_status: str) -> None:
             raise
 
 
-def process_order(payload: dict) -> dict:
+def process_order(payload: dict, receive_count: int = 1) -> dict:
     order_id = payload["orderId"]
     event_id = payload["eventId"]
     ticket_id = payload["ticketId"]
     buyer_id = payload.get("buyerId", "unknown")
 
-    # Optional hook for TC04/TC05 retry & DLQ testing
+    # Controlled TC05 hook: always fail until SQS FIFO redrives to DLQ (maxReceiveCount=3)
     if payload.get("simulateError") is True:
-        raise RuntimeError(f"Simulated transient failure for orderId={order_id}")
+        raise RuntimeError(
+            f"[TC05] Simulated persistent failure orderId={order_id} receiveCount={receive_count}"
+        )
 
-    # 1. Check existing order state (idempotency after 5-min SQS dedup window)
+    # Controlled TC04 hook: fail once on attempt 1, recover cleanly on SQS retry attempt >= 2
+    if payload.get("simulateTransientError") is True and receive_count == 1:
+        raise RuntimeError(
+            f"[TC04] Simulated transient failure on attempt 1 orderId={order_id} (expect SQS retry)"
+        )
+
     existing = orders_tbl.get_item(Key={"orderId": order_id}).get("Item")
     if not existing:
         print(f"[WARN] Order not found: {order_id}")
@@ -120,8 +125,6 @@ def process_order(payload: dict) -> dict:
         return {"orderId": order_id, "result": existing.get("status")}
 
     now = _now_iso()
-
-    # 2. Atomic 3-item TransactWriteItems to prevent overselling
     try:
         ddb_client.transact_write_items(
             TransactItems=[
@@ -156,27 +159,28 @@ def process_order(payload: dict) -> dict:
                     "Update": {
                         "TableName": ORDERS_TABLE,
                         "Key": {"orderId": {"S": order_id}},
-                        "UpdateExpression": "SET #s = :confirmed, updatedAt = :ts",
+                        "UpdateExpression": "SET #s = :confirmed, updatedAt = :ts, lastReceiveCount = :rc",
                         "ConditionExpression": "#s = :pending",
                         "ExpressionAttributeNames": {"#s": "status"},
                         "ExpressionAttributeValues": {
                             ":confirmed": {"S": "CONFIRMED"},
                             ":pending": {"S": "PENDING"},
                             ":ts": {"S": now},
+                            ":rc": {"N": str(receive_count)},
                         },
                     }
                 },
             ]
         )
-        print(f"[CONFIRMED] orderId={order_id} eventId={event_id} ticketId={ticket_id}")
-        _publish_confirmation(order_id, event_id, ticket_id, buyer_id)
-        return {"orderId": order_id, "result": "CONFIRMED"}
+        print(f"[CONFIRMED] orderId={order_id} eventId={event_id} ticketId={ticket_id} receiveCount={receive_count}")
+        if not payload.get("skipSns"):
+            _publish_confirmation(order_id, event_id, ticket_id, buyer_id)
+        return {"orderId": order_id, "result": "CONFIRMED", "receiveCount": receive_count}
 
     except ClientError as exc:
         if exc.response["Error"]["Code"] != "TransactionCanceledException":
-            raise  # Transient DynamoDB/network error -> let SQS retry
+            raise
 
-        # Inspect current state to classify TICKET_TAKEN vs SOLD_OUT vs duplicate CONFIRMED
         cur_order = orders_tbl.get_item(Key={"orderId": order_id}).get("Item") or {}
         if cur_order.get("status") == "CONFIRMED":
             return {"orderId": order_id, "result": "CONFIRMED"}
@@ -192,7 +196,6 @@ def process_order(payload: dict) -> dict:
             _mark_rejected(order_id, "SOLD_OUT")
             return {"orderId": order_id, "result": "SOLD_OUT"}
 
-        # Otherwise re-raise for SQS retry (e.g., TransactionConflict)
         raise
 
 
@@ -205,10 +208,10 @@ def lambda_handler(event, context):
     for idx, record in enumerate(event["Records"]):
         try:
             body = json.loads(record["body"])
-            process_order(body)
+            receive_count = int(record.get("attributes", {}).get("ApproximateReceiveCount", "1"))
+            process_order(body, receive_count=receive_count)
         except Exception as exc:
             print(f"[ERROR] Failed record messageId={record['messageId']}: {exc}")
-            # FIFO ordering: report current and all remaining records in batch as failed
             for rem in event["Records"][idx:]:
                 failures.append({"itemIdentifier": rem["messageId"]})
             break
