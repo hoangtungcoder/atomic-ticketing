@@ -49,18 +49,18 @@ print(f"[SEED OK] eventId={event_id}, initial=100, remaining=100, tickets=T-001.
 PY
 
 # 3. Temporarily suppress SNS email notifications on worker during TC09 (avoid 100 spam emails)
+# Use JSON syntax because AWS CLI shorthand rejects empty trailing values (SNS_TOPIC_ARN=})
 aws lambda update-function-configuration \
   --function-name ticketing-ticket-worker \
-  --environment "Variables={EVENTS_TABLE=ticketing-events,TICKETS_TABLE=ticketing-tickets,ORDERS_TABLE=ticketing-orders,SNS_TOPIC_ARN=}" \
+  --environment '{"Variables":{"EVENTS_TABLE":"ticketing-events","TICKETS_TABLE":"ticketing-tickets","ORDERS_TABLE":"ticketing-orders","SNS_TOPIC_ARN":""}}' \
   --region "$REGION" >/dev/null
 echo "[Lambda] Temporarily cleared SNS_TOPIC_ARN on ticketing-ticket-worker for TC09 (restored by post-TC09 script)."
 
-# 4. Temporarily open API Gateway routes (NONE) and raise throttling for 500-req load test
-for rid in $(aws apigatewayv2 get-routes --api-id "$API_ID" --region "$REGION" --query 'Items[*].RouteId' --output text); do
-  aws apigatewayv2 update-route --api-id "$API_ID" --route-id "$rid" --authorization-type NONE --region "$REGION" >/dev/null
-done
+# 4. Temporarily open ONLY POST /purchases (NONE), keep GET routes locked to AWS_IAM, and raise throttling
+PURCHASE_RID="$(aws apigatewayv2 get-routes --api-id "$API_ID" --region "$REGION" --query "Items[?RouteKey=='POST /purchases'].RouteId | [0]" --output text)"
+aws apigatewayv2 update-route --api-id "$API_ID" --route-id "$PURCHASE_RID" --authorization-type NONE --region "$REGION" >/dev/null
 aws apigatewayv2 update-stage --api-id "$API_ID" --stage-name "$STAGE_NAME" \
-  --default-route-settings "ThrottlingBurstLimit=100,ThrottlingRateLimit=50" \
+  --default-route-settings "ThrottlingBurstLimit=500,ThrottlingRateLimit=200" \
   --region "$REGION" >/dev/null
 
 ENDPOINT="$(aws apigatewayv2 get-api --api-id "$API_ID" --region "$REGION" --query ApiEndpoint --output text)"
@@ -69,4 +69,4 @@ echo "=== TC09 READY FOR SV2 LOAD TEST ==="
 echo "baseUrl=${ENDPOINT}/${STAGE_NAME}"
 echo "eventId=${EVENT_ID}"
 echo "tickets=T-001..T-100 (100 tickets, 500 requests = 5 buyers/ticket)"
-echo "Authorization=NONE (temporary — run infra/week3_post_tc09_lock_and_cost.sh right after TC09!)"
+echo "POST /purchases Authorization=NONE (GET routes remain AWS_IAM — run infra/week3_post_tc09_lock_and_cost.sh right after TC09!)"
