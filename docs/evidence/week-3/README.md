@@ -1,5 +1,8 @@
 # Bằng chứng tuần 3
 
+- [Bộ ảnh SV1](sv1/README.md) gồm 6 ảnh kiểm thử Worker, đối soát, IaC và CloudWatch.
+- [Báo cáo nhóm](../../reports/week-3/group-report.md) tổng hợp Security Audit, TC04, TC05 và TC09.
+
 ## TC09 · Hồ sơ SV2
 
 Hồ sơ ngày 24/12 gồm hai log tải gốc, một bản tóm tắt đối soát Run A, năm ảnh AWS và [tài liệu bàn giao của SV1](sv2/tc09/ban-giao-sv2-week3-tc09.md). Tài liệu bàn giao lưu nguyên văn để giữ nguồn. Các kết luận dưới đây dựa trên dữ liệu và ảnh hiện có.

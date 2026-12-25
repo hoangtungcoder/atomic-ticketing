@@ -8,6 +8,7 @@ Dự án môn Điện toán đám mây, nhóm Capstone. Hệ thống bán vé d�
 |---|---|---|---|---|
 | 1 | [Nghiên cứu và hạ tầng nền](docs/reports/week-1/group-report.md) | [Tóm tắt tuần 1](docs/reports/week-1/submission-summary.md) | [Worklog tuần 1](docs/worklogs/week-1.md) | [12 ảnh](docs/evidence/week-1/README.md) |
 | 2 | [Triển khai và kiểm thử luồng mua](docs/reports/week-2/group-report.md) | [Tóm tắt tuần 2](docs/reports/week-2/submission-summary.md) | [Worklog tuần 2](docs/worklogs/week-2.md) | [32 ảnh](docs/evidence/week-2/README.md) |
+| 3 | [Giám sát, retry, DLQ và kiểm thử tải](docs/reports/week-3/group-report.md) | [Tóm tắt tuần 3](docs/reports/week-3/submission-summary.md) | [SV1](docs/worklogs/week-3-sv1.md) · [SV2](docs/worklogs/week-3.md) | [11 ảnh và log TC09](docs/evidence/week-3/README.md) |
 
 ## Quy ước thư mục
 
