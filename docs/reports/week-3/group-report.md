@@ -52,4 +52,4 @@ Tài khoản Learner Lab của SV1 đã bị vô hiệu hóa, nên nhóm sẽ ch
 
 ## Khai báo AI và nhật ký thực hiện
 
-SV1 ghi Gemini hỗ trợ tạo khung script và IaC. SV1 trực tiếp triển khai và kiểm tra trên AWS, sửa JSON cấu hình SNS và giới hạn route mở tạm cho TC09. SV2 dùng Codex để soạn và kiểm tra script tải, chạy hai lượt theo thông số bàn giao rồi tổng hợp hồ sơ. Các số liệu HTTP lấy từ log gốc. Số liệu bán vé Run A lấy từ đối soát SV1 chạy trong CloudShell. [Khai báo chi tiết SV1](sv1-report.md) · [Worklog SV2](../../worklogs/week-3.md)
+Sinh viên 1 dùng Gemini để tạo khung script và mẫu IaC, sau đó tự triển khai, kiểm tra trên AWS, sửa lỗi cấu hình JSON của SNS và giới hạn route mở tạm cho TC09. Sinh viên 2 dùng Codex để hỗ trợ viết script kiểm thử, sau đó tự rà soát, chạy hai lượt tải theo thông số bàn giao, lưu log gốc và tổng hợp báo cáo. Các số liệu HTTP lấy từ log gốc, còn số liệu bán vé Run A lấy từ kết quả đối soát chạy trên CloudShell. [Khai báo chi tiết SV1](sv1-report.md) · [Worklog SV2](../../worklogs/week-3.md)
