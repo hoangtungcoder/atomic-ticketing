@@ -37,4 +37,4 @@ Tống Hoàng Tùng xác nhận tổng thời lượng 8 giờ.
 ## Sử dụng AI
 
 - **SV1** dùng Gemini hỗ trợ soạn bản nháp script và tài liệu. SV1 trực tiếp triển khai, chạy kiểm thử, đối soát DynamoDB và chụp bằng chứng trên Learner Lab. [Khai báo trong báo cáo SV1](../reports/week-3/sv1-report.md).
-- **SV2** dùng ChatGPT Codex để hỗ trợ soạn script phát tải, logic đối soát và hướng dẫn. Ngày 24/12, SV2 chạy hai lượt TC09 với Codex hỗ trợ thực thi lệnh theo yêu cầu, lưu log gốc và tổng hợp số liệu. [Khai báo trong báo cáo nhóm](../reports/week-3/group-report.md).
+- **SV2** dùng ChatGPT Codex để hỗ trợ soạn script phát tải, logic đối soát và hướng dẫn. Ngày 24/12, SV2 chạy hai lượt TC09 , lưu log gốc và tổng hợp số liệu. [Khai báo trong báo cáo nhóm](../reports/week-3/group-report.md).
