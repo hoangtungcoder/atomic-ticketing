@@ -9,7 +9,7 @@ TC04 và TC05 đạt theo bằng chứng của SV1. TC09 có hai lượt, mỗi 
 | Thành viên | Công việc | Minh chứng |
 |---|---|---|
 | SV1 · Bùi Nguyễn Nhật Duy | Cấu hình Dashboard và ba alarm. Validate mẫu CloudFormation, kiểm thử Worker retry và DLQ. Chuẩn bị hai event TC09, đối soát Run A và ghi nhận sự cố Lab. | [Báo cáo SV1](sv1-report.md) · [Worklog SV1](../../worklogs/week-3-sv1.md) |
-| SV2 · Tống Hoàng Tùng | Chuẩn bị script phát tải và đối soát, phối hợp chạy Run A và B, lưu HTTP log gốc, đối chiếu bản bàn giao và tổng hợp Security Audit. | [Hướng dẫn và mã TC09](../../../tests/week-3/README.md) · [Worklog SV2](../../worklogs/week-3.md) |
+| SV2 · Tống Hoàng Tùng · 8 giờ thực tế | Chuẩn bị script phát tải và đối soát, phối hợp chạy Run A và B, lưu HTTP log gốc, đối chiếu bản bàn giao và tổng hợp Security Audit. | [Hướng dẫn và mã TC09](../../../tests/week-3/README.md) · [Worklog SV2](../../worklogs/week-3.md) |
 
 | Hạng mục | Kết quả |
 |---|---|

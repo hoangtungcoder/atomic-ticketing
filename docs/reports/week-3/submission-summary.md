@@ -7,7 +7,7 @@ Nhóm đã chạy đạt TC04 và TC05 trên AWS Learner Lab `764619658840`, Reg
 ## 1. Phân công và bằng chứng
 
 - **SV1** dựng CloudWatch Dashboard và ba alarm, kiểm tra mẫu CloudFormation bằng `validate-template`, triển khai Worker và chạy TC04/TC05. TC04 xác nhận đơn ở lần nhận thứ hai. TC05 đưa message vào FIFO DLQ sau ba lần lỗi, tồn giữ nguyên. [Báo cáo SV1](https://github.com/hoangtungcoder/atomic-ticketing/blob/main/docs/reports/week-3/sv1-report.md) · [Nhật ký SV1](https://github.com/hoangtungcoder/atomic-ticketing/blob/main/docs/worklogs/week-3-sv1.md) · [Ảnh CloudWatch, DLQ và IaC](https://github.com/hoangtungcoder/atomic-ticketing/blob/main/docs/evidence/week-3/sv1/README.md)
-- **SV2** chuẩn bị script phát tải và đối soát, chạy hai lượt TC09, lưu JSON, đối chiếu dữ liệu Run A đã bàn giao và tổng hợp Security Audit. [Nhật ký SV2](https://github.com/hoangtungcoder/atomic-ticketing/blob/main/docs/worklogs/week-3.md) · [Danh mục bằng chứng TC09](https://github.com/hoangtungcoder/atomic-ticketing/blob/main/docs/evidence/week-3/README.md)
+- **SV2 · 8 giờ thực tế** chuẩn bị script phát tải và đối soát, chạy hai lượt TC09, lưu JSON, đối chiếu dữ liệu Run A đã bàn giao và tổng hợp Security Audit. [Nhật ký SV2](https://github.com/hoangtungcoder/atomic-ticketing/blob/main/docs/worklogs/week-3.md) · [Danh mục bằng chứng TC09](https://github.com/hoangtungcoder/atomic-ticketing/blob/main/docs/evidence/week-3/README.md)
 
 ## 2. Kết quả TC09
 
