@@ -1,0 +1,42 @@
+{
+  "capturedAt": "2026-12-30T09:54:51.222331+00:00",
+  "accountId": "504699785828",
+  "region": "us-east-1",
+  "apiId": "asu82zpmu1",
+  "endpoint": "https://asu82zpmu1.execute-api.us-east-1.amazonaws.com/week4",
+  "runId": "w4-paced-20261230-095450-0892a3",
+  "eventId": "show-tc09-w4-paced-20261230-095450-0892a3",
+  "lambdaReserved": {
+    "ticketing-sv2-purchase": 4,
+    "ticketing-ticket-worker": 3,
+    "ticketing-sv2-order-query": 1,
+    "ticketing-availability": 1
+  },
+  "routes": {
+    "GET /purchases/{orderId}": "AWS_IAM",
+    "POST /purchases": "AWS_IAM",
+    "GET /events/{eventId}/availability": "AWS_IAM"
+  },
+  "queues": {
+    "ticketing-purchase.fifo": {
+      "ApproximateNumberOfMessages": "0",
+      "ApproximateNumberOfMessagesNotVisible": "0",
+      "ApproximateNumberOfMessagesDelayed": "0"
+    },
+    "ticketing-purchase-dlq.fifo": {
+      "ApproximateNumberOfMessages": "0",
+      "ApproximateNumberOfMessagesNotVisible": "0",
+      "ApproximateNumberOfMessagesDelayed": "0"
+    }
+  },
+  "initial": 100,
+  "remaining": 100,
+  "availableTickets": 100,
+  "orders": 0,
+  "freshFixture": true,
+  "loadProfile": "paced",
+  "plannedRequests": 500,
+  "paceRps": 1,
+  "maxInFlight": 2,
+  "requestsSent": 0
+}

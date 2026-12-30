@@ -1,0 +1,100 @@
+{
+  "accountId": "504699785828",
+  "region": "us-east-1",
+  "apiId": "asu82zpmu1",
+  "eventId": "show-w4-race-ee6afd0a7314",
+  "capturedAt": "2026-12-30T09:48:00.847492+00:00",
+  "concurrency": {
+    "ticketing-sv2-purchase": 4,
+    "ticketing-ticket-worker": 3,
+    "ticketing-sv2-order-query": 1,
+    "ticketing-availability": 1
+  },
+  "before": {
+    "initial": 1,
+    "remaining": 1,
+    "status": "AVAILABLE"
+  },
+  "requests": [
+    {
+      "buyerId": "show-w4-race-ee6afd0a7314-buyer-1",
+      "sentAt": "2026-12-30T09:47:56.649809+00:00",
+      "http": 202,
+      "requestId": "JMX0DhwxIAMEbvA=",
+      "body": {
+        "orderId": "ord-160a313b9bb36893919a71e9d6c58cd3a4c94dab93884b59cb194a954c22773c",
+        "status": "PENDING"
+      }
+    },
+    {
+      "buyerId": "show-w4-race-ee6afd0a7314-buyer-2",
+      "sentAt": "2026-12-30T09:47:56.649643+00:00",
+      "http": 202,
+      "requestId": "JMX0DgSSoAMEbRg=",
+      "body": {
+        "orderId": "ord-89beddeb9da8a95490a6f45a4565d562964a75d4f598446c6066a66966e01b2c",
+        "status": "PENDING"
+      }
+    },
+    {
+      "buyerId": "show-w4-race-ee6afd0a7314-buyer-3",
+      "sentAt": "2026-12-30T09:47:56.649429+00:00",
+      "http": 202,
+      "requestId": "JMX0Djd-oAMEbFw=",
+      "body": {
+        "orderId": "ord-bcc836f880f5a94db610764562a2d2e5365b853005d3484f1edcdb69db3961ee",
+        "status": "PENDING"
+      }
+    }
+  ],
+  "accepted": 3,
+  "orders": [
+    {
+      "requestHash": "21633235ed9d36def11e7d5ea80218c04c72527cccc47bc861cf4736cbb66de3",
+      "notificationStatus": "PENDING",
+      "createdAt": "2026-12-30T09:47:57.464239+00:00",
+      "ticketId": "T-001",
+      "status": "TICKET_TAKEN",
+      "eventId": "show-w4-race-ee6afd0a7314",
+      "buyerId": "show-w4-race-ee6afd0a7314-buyer-3",
+      "updatedAt": "2026-12-30T09:47:58.924140+00:00",
+      "orderId": "ord-bcc836f880f5a94db610764562a2d2e5365b853005d3484f1edcdb69db3961ee"
+    },
+    {
+      "notificationStatus": "PENDING",
+      "createdAt": "2026-12-30T09:47:57.373567+00:00",
+      "orderId": "ord-160a313b9bb36893919a71e9d6c58cd3a4c94dab93884b59cb194a954c22773c",
+      "updatedAt": "2026-12-30T09:47:58.784082+00:00",
+      "ticketId": "T-001",
+      "requestHash": "b08bc6c9be125973e818a2456cca1e561ca2dfbb2cd447717544ba629ae3fa18",
+      "status": "TICKET_TAKEN",
+      "buyerId": "show-w4-race-ee6afd0a7314-buyer-1",
+      "eventId": "show-w4-race-ee6afd0a7314"
+    },
+    {
+      "lastReceiveCount": 1,
+      "notificationStatus": "SENT",
+      "updatedAt": "2026-12-30T09:47:58.652876+00:00",
+      "status": "CONFIRMED",
+      "buyerId": "show-w4-race-ee6afd0a7314-buyer-2",
+      "createdAt": "2026-12-30T09:47:57.337738+00:00",
+      "requestHash": "6d98ecad58a22c65969c58d65bbe6bb145f5df0d75803196ff85c3ed57783295",
+      "orderId": "ord-89beddeb9da8a95490a6f45a4565d562964a75d4f598446c6066a66966e01b2c",
+      "ticketId": "T-001",
+      "eventId": "show-w4-race-ee6afd0a7314"
+    }
+  ],
+  "statusCounts": {
+    "TICKET_TAKEN": 2,
+    "CONFIRMED": 1
+  },
+  "ticket": {
+    "status": "SOLD",
+    "updatedAt": "2026-12-30T09:47:58.384602+00:00",
+    "ticketId": "T-001",
+    "eventId": "show-w4-race-ee6afd0a7314",
+    "orderId": "ord-89beddeb9da8a95490a6f45a4565d562964a75d4f598446c6066a66966e01b2c"
+  },
+  "remaining": 0,
+  "pass": true
+}

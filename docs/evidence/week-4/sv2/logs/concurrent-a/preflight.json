@@ -1,0 +1,729 @@
+{
+  "accountId": "504699785828",
+  "region": "us-east-1",
+  "eventId": "show-tc09-w4-20261230-a",
+  "capturedAt": "2026-12-30T08:35:25.153233+00:00",
+  "runId": null,
+  "mode": "preflight",
+  "summary": {
+    "initial": 100,
+    "remaining": 100,
+    "sold": 0,
+    "confirmed": 0,
+    "orderStatuses": {},
+    "duplicateConfirmedTicketIds": [],
+    "problems": [],
+    "freshFixture": true
+  },
+  "event": {
+    "initial": 100,
+    "eventId": "show-tc09-w4-20261230-a",
+    "name": "Week4 TC09 show-tc09-w4-20261230-a",
+    "updatedAt": "2026-12-30T08:35:11.656970+00:00",
+    "status": "OPEN",
+    "remaining": 100
+  },
+  "tickets": [
+    {
+      "eventId": "show-tc09-w4-20261230-a",
+      "orderId": "",
+      "updatedAt": "2026-12-30T08:35:11.656970+00:00",
+      "status": "AVAILABLE",
+      "ticketId": "T-001"
+    },
+    {
+      "eventId": "show-tc09-w4-20261230-a",
+      "orderId": "",
+      "updatedAt": "2026-12-30T08:35:11.656970+00:00",
+      "status": "AVAILABLE",
+      "ticketId": "T-002"
+    },
+    {
+      "eventId": "show-tc09-w4-20261230-a",
+      "updatedAt": "2026-12-30T08:35:11.656970+00:00",
+      "orderId": "",
+      "status": "AVAILABLE",
+      "ticketId": "T-003"
+    },
+    {
+      "eventId": "show-tc09-w4-20261230-a",
+      "updatedAt": "2026-12-30T08:35:11.656970+00:00",
+      "orderId": "",
+      "status": "AVAILABLE",
+      "ticketId": "T-004"
+    },
+    {
+      "eventId": "show-tc09-w4-20261230-a",
+      "orderId": "",
+      "updatedAt": "2026-12-30T08:35:11.656970+00:00",
+      "status": "AVAILABLE",
+      "ticketId": "T-005"
+    },
+    {
+      "eventId": "show-tc09-w4-20261230-a",
+      "updatedAt": "2026-12-30T08:35:11.656970+00:00",
+      "orderId": "",
+      "status": "AVAILABLE",
+      "ticketId": "T-006"
+    },
+    {
+      "eventId": "show-tc09-w4-20261230-a",
+      "orderId": "",
+      "updatedAt": "2026-12-30T08:35:11.656970+00:00",
+      "status": "AVAILABLE",
+      "ticketId": "T-007"
+    },
+    {
+      "eventId": "show-tc09-w4-20261230-a",
+      "orderId": "",
+      "updatedAt": "2026-12-30T08:35:11.656970+00:00",
+      "status": "AVAILABLE",
+      "ticketId": "T-008"
+    },
+    {
+      "eventId": "show-tc09-w4-20261230-a",
+      "orderId": "",
+      "updatedAt": "2026-12-30T08:35:11.656970+00:00",
+      "status": "AVAILABLE",
+      "ticketId": "T-009"
+    },
+    {
+      "eventId": "show-tc09-w4-20261230-a",
+      "orderId": "",
+      "updatedAt": "2026-12-30T08:35:11.656970+00:00",
+      "status": "AVAILABLE",
+      "ticketId": "T-010"
+    },
+    {
+      "eventId": "show-tc09-w4-20261230-a",
+      "orderId": "",
+      "updatedAt": "2026-12-30T08:35:11.656970+00:00",
+      "status": "AVAILABLE",
+      "ticketId": "T-011"
+    },
+    {
+      "eventId": "show-tc09-w4-20261230-a",
+      "updatedAt": "2026-12-30T08:35:11.656970+00:00",
+      "orderId": "",
+      "status": "AVAILABLE",
+      "ticketId": "T-012"
+    },
+    {
+      "eventId": "show-tc09-w4-20261230-a",
+      "updatedAt": "2026-12-30T08:35:11.656970+00:00",
+      "orderId": "",
+      "status": "AVAILABLE",
+      "ticketId": "T-013"
+    },
+    {
+      "eventId": "show-tc09-w4-20261230-a",
+      "orderId": "",
+      "updatedAt": "2026-12-30T08:35:11.656970+00:00",
+      "status": "AVAILABLE",
+      "ticketId": "T-014"
+    },
+    {
+      "eventId": "show-tc09-w4-20261230-a",
+      "orderId": "",
+      "updatedAt": "2026-12-30T08:35:11.656970+00:00",
+      "status": "AVAILABLE",
+      "ticketId": "T-015"
+    },
+    {
+      "eventId": "show-tc09-w4-20261230-a",
+      "orderId": "",
+      "updatedAt": "2026-12-30T08:35:11.656970+00:00",
+      "status": "AVAILABLE",
+      "ticketId": "T-016"
+    },
+    {
+      "eventId": "show-tc09-w4-20261230-a",
+      "orderId": "",
+      "updatedAt": "2026-12-30T08:35:11.656970+00:00",
+      "status": "AVAILABLE",
+      "ticketId": "T-017"
+    },
+    {
+      "eventId": "show-tc09-w4-20261230-a",
+      "orderId": "",
+      "updatedAt": "2026-12-30T08:35:11.656970+00:00",
+      "status": "AVAILABLE",
+      "ticketId": "T-018"
+    },
+    {
+      "eventId": "show-tc09-w4-20261230-a",
+      "orderId": "",
+      "updatedAt": "2026-12-30T08:35:11.656970+00:00",
+      "status": "AVAILABLE",
+      "ticketId": "T-019"
+    },
+    {
+      "eventId": "show-tc09-w4-20261230-a",
+      "updatedAt": "2026-12-30T08:35:11.656970+00:00",
+      "orderId": "",
+      "status": "AVAILABLE",
+      "ticketId": "T-020"
+    },
+    {
+      "eventId": "show-tc09-w4-20261230-a",
+      "updatedAt": "2026-12-30T08:35:11.656970+00:00",
+      "orderId": "",
+      "status": "AVAILABLE",
+      "ticketId": "T-021"
+    },
+    {
+      "eventId": "show-tc09-w4-20261230-a",
+      "orderId": "",
+      "updatedAt": "2026-12-30T08:35:11.656970+00:00",
+      "status": "AVAILABLE",
+      "ticketId": "T-022"
+    },
+    {
+      "eventId": "show-tc09-w4-20261230-a",
+      "orderId": "",
+      "updatedAt": "2026-12-30T08:35:11.656970+00:00",
+      "status": "AVAILABLE",
+      "ticketId": "T-023"
+    },
+    {
+      "eventId": "show-tc09-w4-20261230-a",
+      "updatedAt": "2026-12-30T08:35:11.656970+00:00",
+      "orderId": "",
+      "status": "AVAILABLE",
+      "ticketId": "T-024"
+    },
+    {
+      "eventId": "show-tc09-w4-20261230-a",
+      "orderId": "",
+      "updatedAt": "2026-12-30T08:35:11.656970+00:00",
+      "status": "AVAILABLE",
+      "ticketId": "T-025"
+    },
+    {
+      "eventId": "show-tc09-w4-20261230-a",
+      "orderId": "",
+      "updatedAt": "2026-12-30T08:35:11.656970+00:00",
+      "status": "AVAILABLE",
+      "ticketId": "T-026"
+    },
+    {
+      "eventId": "show-tc09-w4-20261230-a",
+      "orderId": "",
+      "updatedAt": "2026-12-30T08:35:11.656970+00:00",
+      "status": "AVAILABLE",
+      "ticketId": "T-027"
+    },
+    {
+      "eventId": "show-tc09-w4-20261230-a",
+      "orderId": "",
+      "updatedAt": "2026-12-30T08:35:11.656970+00:00",
+      "status": "AVAILABLE",
+      "ticketId": "T-028"
+    },
+    {
+      "eventId": "show-tc09-w4-20261230-a",
+      "updatedAt": "2026-12-30T08:35:11.656970+00:00",
+      "orderId": "",
+      "status": "AVAILABLE",
+      "ticketId": "T-029"
+    },
+    {
+      "eventId": "show-tc09-w4-20261230-a",
+      "updatedAt": "2026-12-30T08:35:11.656970+00:00",
+      "orderId": "",
+      "status": "AVAILABLE",
+      "ticketId": "T-030"
+    },
+    {
+      "eventId": "show-tc09-w4-20261230-a",
+      "orderId": "",
+      "updatedAt": "2026-12-30T08:35:11.656970+00:00",
+      "status": "AVAILABLE",
+      "ticketId": "T-031"
+    },
+    {
+      "eventId": "show-tc09-w4-20261230-a",
+      "orderId": "",
+      "updatedAt": "2026-12-30T08:35:11.656970+00:00",
+      "status": "AVAILABLE",
+      "ticketId": "T-032"
+    },
+    {
+      "eventId": "show-tc09-w4-20261230-a",
+      "orderId": "",
+      "updatedAt": "2026-12-30T08:35:11.656970+00:00",
+      "status": "AVAILABLE",
+      "ticketId": "T-033"
+    },
+    {
+      "eventId": "show-tc09-w4-20261230-a",
+      "updatedAt": "2026-12-30T08:35:11.656970+00:00",
+      "orderId": "",
+      "status": "AVAILABLE",
+      "ticketId": "T-034"
+    },
+    {
+      "eventId": "show-tc09-w4-20261230-a",
+      "orderId": "",
+      "updatedAt": "2026-12-30T08:35:11.656970+00:00",
+      "status": "AVAILABLE",
+      "ticketId": "T-035"
+    },
+    {
+      "eventId": "show-tc09-w4-20261230-a",
+      "orderId": "",
+      "updatedAt": "2026-12-30T08:35:11.656970+00:00",
+      "status": "AVAILABLE",
+      "ticketId": "T-036"
+    },
+    {
+      "eventId": "show-tc09-w4-20261230-a",
+      "orderId": "",
+      "updatedAt": "2026-12-30T08:35:11.656970+00:00",
+      "status": "AVAILABLE",
+      "ticketId": "T-037"
+    },
+    {
+      "eventId": "show-tc09-w4-20261230-a",
+      "orderId": "",
+      "updatedAt": "2026-12-30T08:35:11.656970+00:00",
+      "status": "AVAILABLE",
+      "ticketId": "T-038"
+    },
+    {
+      "eventId": "show-tc09-w4-20261230-a",
+      "orderId": "",
+      "updatedAt": "2026-12-30T08:35:11.656970+00:00",
+      "status": "AVAILABLE",
+      "ticketId": "T-039"
+    },
+    {
+      "eventId": "show-tc09-w4-20261230-a",
+      "updatedAt": "2026-12-30T08:35:11.656970+00:00",
+      "orderId": "",
+      "status": "AVAILABLE",
+      "ticketId": "T-040"
+    },
+    {
+      "eventId": "show-tc09-w4-20261230-a",
+      "orderId": "",
+      "updatedAt": "2026-12-30T08:35:11.656970+00:00",
+      "status": "AVAILABLE",
+      "ticketId": "T-041"
+    },
+    {
+      "eventId": "show-tc09-w4-20261230-a",
+      "updatedAt": "2026-12-30T08:35:11.656970+00:00",
+      "orderId": "",
+      "status": "AVAILABLE",
+      "ticketId": "T-042"
+    },
+    {
+      "eventId": "show-tc09-w4-20261230-a",
+      "orderId": "",
+      "updatedAt": "2026-12-30T08:35:11.656970+00:00",
+      "status": "AVAILABLE",
+      "ticketId": "T-043"
+    },
+    {
+      "eventId": "show-tc09-w4-20261230-a",
+      "updatedAt": "2026-12-30T08:35:11.656970+00:00",
+      "orderId": "",
+      "status": "AVAILABLE",
+      "ticketId": "T-044"
+    },
+    {
+      "eventId": "show-tc09-w4-20261230-a",
+      "orderId": "",
+      "updatedAt": "2026-12-30T08:35:11.656970+00:00",
+      "status": "AVAILABLE",
+      "ticketId": "T-045"
+    },
+    {
+      "eventId": "show-tc09-w4-20261230-a",
+      "orderId": "",
+      "updatedAt": "2026-12-30T08:35:11.656970+00:00",
+      "status": "AVAILABLE",
+      "ticketId": "T-046"
+    },
+    {
+      "eventId": "show-tc09-w4-20261230-a",
+      "orderId": "",
+      "updatedAt": "2026-12-30T08:35:11.656970+00:00",
+      "status": "AVAILABLE",
+      "ticketId": "T-047"
+    },
+    {
+      "eventId": "show-tc09-w4-20261230-a",
+      "orderId": "",
+      "updatedAt": "2026-12-30T08:35:11.656970+00:00",
+      "status": "AVAILABLE",
+      "ticketId": "T-048"
+    },
+    {
+      "eventId": "show-tc09-w4-20261230-a",
+      "orderId": "",
+      "updatedAt": "2026-12-30T08:35:11.656970+00:00",
+      "status": "AVAILABLE",
+      "ticketId": "T-049"
+    },
+    {
+      "eventId": "show-tc09-w4-20261230-a",
+      "orderId": "",
+      "updatedAt": "2026-12-30T08:35:11.656970+00:00",
+      "status": "AVAILABLE",
+      "ticketId": "T-050"
+    },
+    {
+      "eventId": "show-tc09-w4-20261230-a",
+      "orderId": "",
+      "updatedAt": "2026-12-30T08:35:11.656970+00:00",
+      "status": "AVAILABLE",
+      "ticketId": "T-051"
+    },
+    {
+      "eventId": "show-tc09-w4-20261230-a",
+      "updatedAt": "2026-12-30T08:35:11.656970+00:00",
+      "orderId": "",
+      "status": "AVAILABLE",
+      "ticketId": "T-052"
+    },
+    {
+      "eventId": "show-tc09-w4-20261230-a",
+      "orderId": "",
+      "updatedAt": "2026-12-30T08:35:11.656970+00:00",
+      "status": "AVAILABLE",
+      "ticketId": "T-053"
+    },
+    {
+      "eventId": "show-tc09-w4-20261230-a",
+      "orderId": "",
+      "updatedAt": "2026-12-30T08:35:11.656970+00:00",
+      "status": "AVAILABLE",
+      "ticketId": "T-054"
+    },
+    {
+      "eventId": "show-tc09-w4-20261230-a",
+      "updatedAt": "2026-12-30T08:35:11.656970+00:00",
+      "orderId": "",
+      "status": "AVAILABLE",
+      "ticketId": "T-055"
+    },
+    {
+      "eventId": "show-tc09-w4-20261230-a",
+      "orderId": "",
+      "updatedAt": "2026-12-30T08:35:11.656970+00:00",
+      "status": "AVAILABLE",
+      "ticketId": "T-056"
+    },
+    {
+      "eventId": "show-tc09-w4-20261230-a",
+      "orderId": "",
+      "updatedAt": "2026-12-30T08:35:11.656970+00:00",
+      "status": "AVAILABLE",
+      "ticketId": "T-057"
+    },
+    {
+      "eventId": "show-tc09-w4-20261230-a",
+      "orderId": "",
+      "updatedAt": "2026-12-30T08:35:11.656970+00:00",
+      "status": "AVAILABLE",
+      "ticketId": "T-058"
+    },
+    {
+      "eventId": "show-tc09-w4-20261230-a",
+      "orderId": "",
+      "updatedAt": "2026-12-30T08:35:11.656970+00:00",
+      "status": "AVAILABLE",
+      "ticketId": "T-059"
+    },
+    {
+      "eventId": "show-tc09-w4-20261230-a",
+      "updatedAt": "2026-12-30T08:35:11.656970+00:00",
+      "orderId": "",
+      "status": "AVAILABLE",
+      "ticketId": "T-060"
+    },
+    {
+      "eventId": "show-tc09-w4-20261230-a",
+      "orderId": "",
+      "updatedAt": "2026-12-30T08:35:11.656970+00:00",
+      "status": "AVAILABLE",
+      "ticketId": "T-061"
+    },
+    {
+      "eventId": "show-tc09-w4-20261230-a",
+      "orderId": "",
+      "updatedAt": "2026-12-30T08:35:11.656970+00:00",
+      "status": "AVAILABLE",
+      "ticketId": "T-062"
+    },
+    {
+      "eventId": "show-tc09-w4-20261230-a",
+      "updatedAt": "2026-12-30T08:35:11.656970+00:00",
+      "orderId": "",
+      "status": "AVAILABLE",
+      "ticketId": "T-063"
+    },
+    {
+      "eventId": "show-tc09-w4-20261230-a",
+      "orderId": "",
+      "updatedAt": "2026-12-30T08:35:11.656970+00:00",
+      "status": "AVAILABLE",
+      "ticketId": "T-064"
+    },
+    {
+      "eventId": "show-tc09-w4-20261230-a",
+      "orderId": "",
+      "updatedAt": "2026-12-30T08:35:11.656970+00:00",
+      "status": "AVAILABLE",
+      "ticketId": "T-065"
+    },
+    {
+      "eventId": "show-tc09-w4-20261230-a",
+      "orderId": "",
+      "updatedAt": "2026-12-30T08:35:11.656970+00:00",
+      "status": "AVAILABLE",
+      "ticketId": "T-066"
+    },
+    {
+      "eventId": "show-tc09-w4-20261230-a",
+      "orderId": "",
+      "updatedAt": "2026-12-30T08:35:11.656970+00:00",
+      "status": "AVAILABLE",
+      "ticketId": "T-067"
+    },
+    {
+      "eventId": "show-tc09-w4-20261230-a",
+      "orderId": "",
+      "updatedAt": "2026-12-30T08:35:11.656970+00:00",
+      "status": "AVAILABLE",
+      "ticketId": "T-068"
+    },
+    {
+      "eventId": "show-tc09-w4-20261230-a",
+      "updatedAt": "2026-12-30T08:35:11.656970+00:00",
+      "orderId": "",
+      "status": "AVAILABLE",
+      "ticketId": "T-069"
+    },
+    {
+      "eventId": "show-tc09-w4-20261230-a",
+      "orderId": "",
+      "updatedAt": "2026-12-30T08:35:11.656970+00:00",
+      "status": "AVAILABLE",
+      "ticketId": "T-070"
+    },
+    {
+      "eventId": "show-tc09-w4-20261230-a",
+      "updatedAt": "2026-12-30T08:35:11.656970+00:00",
+      "orderId": "",
+      "status": "AVAILABLE",
+      "ticketId": "T-071"
+    },
+    {
+      "eventId": "show-tc09-w4-20261230-a",
+      "updatedAt": "2026-12-30T08:35:11.656970+00:00",
+      "orderId": "",
+      "status": "AVAILABLE",
+      "ticketId": "T-072"
+    },
+    {
+      "eventId": "show-tc09-w4-20261230-a",
+      "updatedAt": "2026-12-30T08:35:11.656970+00:00",
+      "orderId": "",
+      "status": "AVAILABLE",
+      "ticketId": "T-073"
+    },
+    {
+      "eventId": "show-tc09-w4-20261230-a",
+      "updatedAt": "2026-12-30T08:35:11.656970+00:00",
+      "orderId": "",
+      "status": "AVAILABLE",
+      "ticketId": "T-074"
+    },
+    {
+      "eventId": "show-tc09-w4-20261230-a",
+      "orderId": "",
+      "updatedAt": "2026-12-30T08:35:11.656970+00:00",
+      "status": "AVAILABLE",
+      "ticketId": "T-075"
+    },
+    {
+      "eventId": "show-tc09-w4-20261230-a",
+      "orderId": "",
+      "updatedAt": "2026-12-30T08:35:11.656970+00:00",
+      "status": "AVAILABLE",
+      "ticketId": "T-076"
+    },
+    {
+      "eventId": "show-tc09-w4-20261230-a",
+      "orderId": "",
+      "updatedAt": "2026-12-30T08:35:11.656970+00:00",
+      "status": "AVAILABLE",
+      "ticketId": "T-077"
+    },
+    {
+      "eventId": "show-tc09-w4-20261230-a",
+      "orderId": "",
+      "updatedAt": "2026-12-30T08:35:11.656970+00:00",
+      "status": "AVAILABLE",
+      "ticketId": "T-078"
+    },
+    {
+      "eventId": "show-tc09-w4-20261230-a",
+      "orderId": "",
+      "updatedAt": "2026-12-30T08:35:11.656970+00:00",
+      "status": "AVAILABLE",
+      "ticketId": "T-079"
+    },
+    {
+      "eventId": "show-tc09-w4-20261230-a",
+      "orderId": "",
+      "updatedAt": "2026-12-30T08:35:11.656970+00:00",
+      "status": "AVAILABLE",
+      "ticketId": "T-080"
+    },
+    {
+      "eventId": "show-tc09-w4-20261230-a",
+      "orderId": "",
+      "updatedAt": "2026-12-30T08:35:11.656970+00:00",
+      "status": "AVAILABLE",
+      "ticketId": "T-081"
+    },
+    {
+      "eventId": "show-tc09-w4-20261230-a",
+      "updatedAt": "2026-12-30T08:35:11.656970+00:00",
+      "orderId": "",
+      "status": "AVAILABLE",
+      "ticketId": "T-082"
+    },
+    {
+      "eventId": "show-tc09-w4-20261230-a",
+      "updatedAt": "2026-12-30T08:35:11.656970+00:00",
+      "orderId": "",
+      "status": "AVAILABLE",
+      "ticketId": "T-083"
+    },
+    {
+      "eventId": "show-tc09-w4-20261230-a",
+      "orderId": "",
+      "updatedAt": "2026-12-30T08:35:11.656970+00:00",
+      "status": "AVAILABLE",
+      "ticketId": "T-084"
+    },
+    {
+      "eventId": "show-tc09-w4-20261230-a",
+      "orderId": "",
+      "updatedAt": "2026-12-30T08:35:11.656970+00:00",
+      "status": "AVAILABLE",
+      "ticketId": "T-085"
+    },
+    {
+      "eventId": "show-tc09-w4-20261230-a",
+      "orderId": "",
+      "updatedAt": "2026-12-30T08:35:11.656970+00:00",
+      "status": "AVAILABLE",
+      "ticketId": "T-086"
+    },
+    {
+      "eventId": "show-tc09-w4-20261230-a",
+      "updatedAt": "2026-12-30T08:35:11.656970+00:00",
+      "orderId": "",
+      "status": "AVAILABLE",
+      "ticketId": "T-087"
+    },
+    {
+      "eventId": "show-tc09-w4-20261230-a",
+      "updatedAt": "2026-12-30T08:35:11.656970+00:00",
+      "orderId": "",
+      "status": "AVAILABLE",
+      "ticketId": "T-088"
+    },
+    {
+      "eventId": "show-tc09-w4-20261230-a",
+      "orderId": "",
+      "updatedAt": "2026-12-30T08:35:11.656970+00:00",
+      "status": "AVAILABLE",
+      "ticketId": "T-089"
+    },
+    {
+      "eventId": "show-tc09-w4-20261230-a",
+      "updatedAt": "2026-12-30T08:35:11.656970+00:00",
+      "orderId": "",
+      "status": "AVAILABLE",
+      "ticketId": "T-090"
+    },
+    {
+      "eventId": "show-tc09-w4-20261230-a",
+      "orderId": "",
+      "updatedAt": "2026-12-30T08:35:11.656970+00:00",
+      "status": "AVAILABLE",
+      "ticketId": "T-091"
+    },
+    {
+      "eventId": "show-tc09-w4-20261230-a",
+      "updatedAt": "2026-12-30T08:35:11.656970+00:00",
+      "orderId": "",
+      "status": "AVAILABLE",
+      "ticketId": "T-092"
+    },
+    {
+      "eventId": "show-tc09-w4-20261230-a",
+      "orderId": "",
+      "updatedAt": "2026-12-30T08:35:11.656970+00:00",
+      "status": "AVAILABLE",
+      "ticketId": "T-093"
+    },
+    {
+      "eventId": "show-tc09-w4-20261230-a",
+      "orderId": "",
+      "updatedAt": "2026-12-30T08:35:11.656970+00:00",
+      "status": "AVAILABLE",
+      "ticketId": "T-094"
+    },
+    {
+      "eventId": "show-tc09-w4-20261230-a",
+      "orderId": "",
+      "updatedAt": "2026-12-30T08:35:11.656970+00:00",
+      "status": "AVAILABLE",
+      "ticketId": "T-095"
+    },
+    {
+      "eventId": "show-tc09-w4-20261230-a",
+      "orderId": "",
+      "updatedAt": "2026-12-30T08:35:11.656970+00:00",
+      "status": "AVAILABLE",
+      "ticketId": "T-096"
+    },
+    {
+      "eventId": "show-tc09-w4-20261230-a",
+      "orderId": "",
+      "updatedAt": "2026-12-30T08:35:11.656970+00:00",
+      "status": "AVAILABLE",
+      "ticketId": "T-097"
+    },
+    {
+      "eventId": "show-tc09-w4-20261230-a",
+      "orderId": "",
+      "updatedAt": "2026-12-30T08:35:11.656970+00:00",
+      "status": "AVAILABLE",
+      "ticketId": "T-098"
+    },
+    {
+      "eventId": "show-tc09-w4-20261230-a",
+      "updatedAt": "2026-12-30T08:35:11.656970+00:00",
+      "orderId": "",
+      "status": "AVAILABLE",
+      "ticketId": "T-099"
+    },
+    {
+      "eventId": "show-tc09-w4-20261230-a",
+      "updatedAt": "2026-12-30T08:35:11.656970+00:00",
+      "orderId": "",
+      "status": "AVAILABLE",
+      "ticketId": "T-100"
+    }
+  ],
+  "orders": []
+}
