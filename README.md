@@ -9,6 +9,7 @@ Dự án môn Điện toán đám mây, nhóm Capstone. Hệ thống bán vé d�
 | 1 | [Nghiên cứu và hạ tầng nền](docs/reports/week-1/group-report.md) | [Tóm tắt tuần 1](docs/reports/week-1/submission-summary.md) | [Worklog tuần 1](docs/worklogs/week-1.md) | [12 ảnh](docs/evidence/week-1/README.md) |
 | 2 | [Triển khai và kiểm thử luồng mua](docs/reports/week-2/group-report.md) | [Tóm tắt tuần 2](docs/reports/week-2/submission-summary.md) | [Worklog tuần 2](docs/worklogs/week-2.md) | [32 ảnh](docs/evidence/week-2/README.md) |
 | 3 | [Giám sát, retry, DLQ và kiểm thử tải](docs/reports/week-3/group-report.md) | [Tóm tắt tuần 3](docs/reports/week-3/submission-summary.md) | [SV1](docs/worklogs/week-3-sv1.md) · [SV2](docs/worklogs/week-3.md) | [11 ảnh và log TC09](docs/evidence/week-3/README.md) |
+| 4 | [Tái dựng, kiểm thử và dọn dẹp](docs/reports/week-4/group-report.md) | [Tóm tắt tuần 4](docs/reports/week-4/submission-summary.md) | [SV1](docs/worklogs/week-4-sv1.md) · [SV2](docs/worklogs/week-4-sv2.md) | [18 ảnh và log](docs/evidence/week-4/sv2/README.md) · [Thư mục video demo](https://drive.google.com/drive/folders/1-zrlb_FyHG8UouI_76ol3tsCg9RVGiN4?usp=sharing) |
 
 ## Quy ước thư mục
 

@@ -37,6 +37,6 @@ Lượt đầu dừng khi nhận `403` ở yêu cầu thứ 496. Stage chưa b�
 
 ## Mã nguồn, công việc và trạng thái bàn giao
 
-- SV1 chuẩn bị bộ bootstrap và công cụ đóng cửa sổ kiểm thử. SV2 dựng stage trên Lab của mình và chụp minh chứng trong từng phiên. [Hướng dẫn hạ tầng ở commit a45fc2d](https://github.com/hoangtungcoder/atomic-ticketing/blob/a45fc2de6161cc606bed913a83d2226e155f2722/infra/week-4/README.md)
+- SV1 chuẩn bị bộ bootstrap và công cụ đóng cửa sổ kiểm thử. SV2 dựng stage trên Lab của mình và chụp minh chứng trong từng phiên. [Hướng dẫn hạ tầng ở commit 9aca7f7](https://github.com/hoangtungcoder/atomic-ticketing/blob/9aca7f7e7dc2804a63fae14da0b111ca5da2880a/infra/week-4/README.md)
 - Codex hỗ trợ chuẩn bị và thực thi script ca tranh vé, tạo dữ liệu, ký IAM, phát tải có điều tiết, đối soát và gửi tiếp các yêu cầu còn thiếu. Repo lưu [bản sao chính xác của các script CloudShell](../../../tests/week-4/cloudshell/) và [phiên bản công cụ tải đã tham số hóa](../../../tests/week-4/tc09-load.mjs). Các bản sao CloudShell có Account ID, API ID và Event ID của lần chạy đã ghi, cần rà các giá trị đó và dùng dữ liệu mới nếu tái lập.
 - Lần kiểm tra cuối ghi nhận cả ba route đã ở `AWS_IAM`, SNS đã khôi phục và hai queue trống. Biên bản kiểm thử này có phạm vi đến bước đối soát. Chi phí cuối đợt, dọn tài nguyên sau demo và video cần bằng chứng riêng. [Worklog SV2](../../worklogs/week-4-sv2.md)
