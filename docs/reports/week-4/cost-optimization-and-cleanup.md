@@ -37,15 +37,16 @@ Số liệu trích trực tiếp từ lệnh `aws ce get-cost-and-usage --time-p
 | AWS Lambda / SQS / SNS / CloudFormation / CloudShell / Tax | `$0.000000` | Nằm hoàn toàn trong Free Tier |
 | **Tổng chi phí lũy kế Tuần 1–3 (Account `764619658840`)** | **`~$0.0492`** | Giao diện Learner Lab hiển thị **`Used $0 of $50`** (~0.1% ngân sách) |
 
-### 2.2. Giai đoạn Tuần 4 — Tài khoản SV2 (`us-east-1`, dựng lại theo chấp thuận GVHD)
-*(Cập nhật ngay sau khi SV2 chạy `week4_bootstrap_all.sh`, chạy lại TC09 đối soát 3 bảng, quay Video Demo và chạy `week4_cleanup_and_cost.sh --audit` / `--teardown`)*:
+### 2.2. Giai đoạn Tuần 4 — Tài khoản SV2 (`504699785828`, `us-east-1`, dựng lại theo chấp thuận GVHD)
+Tùng (`24110374`) đã dựng lại toàn bộ hạ tầng trên Learner Lab mới bằng [`week4_bootstrap_all.sh`](../../../infra/week-4/week4_bootstrap_all.sh) ngày `30/12/2026` và hoàn tất toàn bộ các lượt kiểm thử tranh vé + TC09 mà không phát sinh khóa tài khoản Vocareum ([chi tiết kiểm thử SV2](sv2-test-results.md)):
 
-| Hạng mục kiểm chứng | Kết quả thực đo trên Account SV2 | Bằng chứng PNG |
+| Hạng mục kiểm chứng | Kết quả thực đo trên Account `504699785828` | Bằng chứng |
 | :--- | :--- | :--- |
-| **Account ID & Region** | *(Điền Account ID mới của SV2, `us-east-1`)* | *(Ảnh bootstrap Tuần 4)* |
-| **Tổng Lambda Reserved Concurrency** | **`9 / 10`** (`Purchase=4, Worker=3, Query=1, Avail=1`, khóa cứng `<= 10`) | *(Ảnh audit Tuần 4)* |
-| **Tài nguyên tính phí theo giờ sau dọn dẹp** | `EC2=0 | NAT_GW=0 | REDIS=0 | RDS=0 | EIP=0` | *(Ảnh cleanup Tuần 4)* |
-| **Chi phí AWS Cost Explorer cuối đợt (SV2)** | *(Điền tổng USD thực đo từ `week4_cleanup_and_cost.sh`)* | *(Ảnh Cost Explorer Tuần 4)* |
+| **Account ID, Region & Stage** | Account **`504699785828`**, Region **`us-east-1`**, stage **`week4`** | [Kiểm tra LabRole & quota](<../../evidence/week-4/sv2/screenshots/Screenshot 2026-12-30 145824.png>) · [Kết quả bootstrap](<../../evidence/week-4/sv2/screenshots/Screenshot 2026-12-30 153233.png>) |
+| **Tổng Lambda Reserved Concurrency** | **`9 / 10`** (`Purchase=4, Worker=3, Query=1, Avail=1`, khóa cứng `<= 10`) | [Danh mục bằng chứng SV2](../../evidence/week-4/sv2/README.md) |
+| **Trạng thái bảo mật & hàng đợi sau kiểm thử** | Cả 3 route API Gateway khóa **`AWS_IAM`**, `SNS_TOPIC_ARN` đã khôi phục, SQS Purchase FIFO và DLQ đều trống (`0` message) | [Biên bản kiểm thử SV2](sv2-test-results.md) |
+| **Tài nguyên tính phí theo giờ sau dọn dẹp (`--teardown`)** | `[CHỜ SV2 — chạy week4_cleanup_and_cost.sh --teardown --confirm-teardown sau khi quay xong Phần 2 Video Demo, xác nhận EC2=0 / NAT_GW=0 / REDIS=0 / RDS=0 / EIP=0]` | `[CHỜ SV2 — ảnh audit sau teardown]` |
+| **Chi phí AWS Cost Explorer cuối đợt (`504699785828`)** | `[CHỜ SV2 — điền tổng USD thực đo từ week4_cleanup_and_cost.sh --audit]` | `[CHỜ SV2 — ảnh Cost Explorer Tuần 4]` |
 
 ---
 
